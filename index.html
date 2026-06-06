@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TREINAMENTO 04 — Lei nº 7.233/2002 | MPES Agente de Apoio</title>
+<style>
+:root{
+  --verde:#1F4D16;--verde2:#2a6b1e;--dourado:#F5A623;--dourado2:#ffc34d;
+  --bg:#0B140D;--bg2:#111a0f;--bg3:#16221a;--card:#0e1a0c;
+  --txt:#e8f5e9;--txt2:#a5d6a7;--borda:#2a3d2a;
+  --red:#e53935;--green:#43a047;--blue:#1976d2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.65}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(11,20,13,.97);backdrop-filter:blur(8px);border-bottom:2px solid var(--dourado);height:56px;display:flex;align-items:center;padding:0 1.2rem;gap:.3rem;overflow-x:auto}
+nav a{color:var(--txt2);text-decoration:none;font-size:.78rem;font-weight:600;letter-spacing:.04em;padding:.45rem .75rem;border-radius:6px;white-space:nowrap;transition:all .2s;border:1px solid transparent;text-transform:uppercase}
+nav a:hover,nav a.ativo{background:var(--dourado);color:#000;border-color:var(--dourado)}
+.nav-logo{font-size:.85rem;font-weight:800;color:var(--dourado);letter-spacing:.06em;margin-right:.6rem;white-space:nowrap}
+
+/* SECTIONS */
+section{display:none;padding-top:72px;min-height:100vh}
+section.ativa{display:block}
+
+/* HERO */
+#inicio{background:radial-gradient(ellipse at 30% 50%, #1a3a0f 0%, #0B140D 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 1.5rem 60px}
+.hero-badge{background:var(--dourado);color:#000;font-size:.7rem;font-weight:800;letter-spacing:.12em;padding:.3rem .9rem;border-radius:20px;margin-bottom:1.2rem;display:inline-block}
+.hero-title{font-size:clamp(1.8rem,5vw,3rem);font-weight:900;color:#fff;line-height:1.2;margin-bottom:.8rem}
+.hero-title span{color:var(--dourado)}
+.hero-sub{font-size:1rem;color:var(--txt2);max-width:600px;margin-bottom:2rem}
+.hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.9rem;width:100%;max-width:720px;margin-bottom:2rem}
+.hero-card{background:var(--card);border:1px solid var(--borda);border-radius:10px;padding:1rem;cursor:pointer;transition:all .25s}
+.hero-card:hover{border-color:var(--dourado);transform:translateY(-3px)}
+.hero-card .ico{font-size:1.6rem;margin-bottom:.4rem}
+.hero-card .ttl{font-size:.75rem;font-weight:700;color:var(--dourado);text-transform:uppercase;letter-spacing:.05em}
+.hero-card .qty{font-size:.7rem;color:var(--txt2);margin-top:.2rem}
+.lei-info{background:var(--card);border:1px solid var(--dourado);border-radius:10px;padding:1rem 1.5rem;max-width:600px;text-align:left}
+.lei-info h4{color:var(--dourado);font-size:.8rem;margin-bottom:.6rem;text-transform:uppercase;letter-spacing:.06em}
+.lei-info p{font-size:.82rem;color:var(--txt2);margin-bottom:.35rem}
+.lei-info strong{color:var(--dourado2)}
+
+/* CONTAINER */
+.container{max-width:960px;margin:0 auto;padding:1.5rem 1.2rem}
+
+/* SECTION TITLE */
+.sec-title{display:flex;align-items:center;gap:.8rem;margin-bottom:1.8rem}
+.sec-title .badge{background:var(--dourado);color:#000;font-size:.65rem;font-weight:800;padding:.25rem .7rem;border-radius:20px;text-transform:uppercase;letter-spacing:.08em}
+.sec-title h2{font-size:1.4rem;font-weight:800;color:#fff}
+
+/* MODULE TABS (Teoria) */
+.mod-tabs{display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.mod-tab{background:var(--card);border:1px solid var(--borda);border-radius:8px;padding:.45rem .9rem;font-size:.75rem;font-weight:700;color:var(--txt2);cursor:pointer;transition:all .2s;text-transform:uppercase;letter-spacing:.04em}
+.mod-tab:hover,.mod-tab.ativo{background:var(--dourado);color:#000;border-color:var(--dourado)}
+.mod-content{display:none}
+.mod-content.ativo{display:block}
+
+/* ARTICLE CARD */
+.art-card{background:var(--card);border:1px solid var(--borda);border-radius:12px;margin-bottom:1.2rem;overflow:hidden}
+.art-header{background:var(--verde);padding:1rem 1.2rem;display:flex;align-items:center;gap:.8rem}
+.art-header .art-num{background:var(--dourado);color:#000;font-weight:900;font-size:.8rem;padding:.25rem .7rem;border-radius:6px}
+.art-header h3{font-size:1rem;font-weight:700;color:#fff}
+.art-body{padding:1.2rem}
+
+/* LEI TEXT */
+.lei-box{background:#0a120a;border-left:3px solid var(--dourado);border-radius:0 8px 8px 0;padding:1rem 1.2rem;margin-bottom:1rem;font-size:.82rem;color:var(--txt2);font-style:italic}
+.lei-box strong{color:var(--dourado);font-style:normal}
+
+/* INFO BLOCKS */
+.info-block{border-radius:8px;padding:.9rem 1.1rem;margin-bottom:.9rem;font-size:.82rem}
+.info-block.doutrina{background:#0d1e0d;border:1px solid #2a4a2a}
+.info-block.fato{background:#0a1a1a;border:1px solid #1a3a3a}
+.info-block.peg{background:#1a0d0d;border:1px solid #4a2a2a}
+.info-block.bizu{background:#1a1a0d;border:1px solid #4a4a0d}
+.info-block h5{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.5rem}
+.info-block.doutrina h5{color:#69f0ae}
+.info-block.fato h5{color:#4fc3f7}
+.info-block.peg h5{color:#ef9a9a}
+.info-block.bizu h5{color:var(--dourado)}
+.info-block p,.info-block li{color:var(--txt2);line-height:1.6}
+.info-block ul{padding-left:1.1rem}
+.info-block li{margin-bottom:.3rem}
+
+/* ESQUEMA */
+.esquema{background:#070f07;border:1px dashed var(--verde2);border-radius:8px;padding:1rem;font-size:.78rem;color:var(--txt2);margin-bottom:.9rem;font-family:monospace}
+.esquema .nodo{color:var(--dourado);font-weight:700}
+
+/* MAPAS */
+.mapa-card{background:var(--card);border:1px solid var(--borda);border-radius:12px;padding:1.3rem;margin-bottom:1.2rem}
+.mapa-card h3{color:var(--dourado);font-size:.95rem;font-weight:800;margin-bottom:1rem;text-transform:uppercase;letter-spacing:.05em}
+.flow{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.flow-box{background:var(--verde);color:#fff;border-radius:8px;padding:.5rem 1rem;font-size:.78rem;font-weight:700;text-align:center}
+.flow-box.gold{background:var(--dourado);color:#000}
+.flow-box.red{background:#b71c1c;color:#fff}
+.flow-box.blue{background:#1565c0;color:#fff}
+.flow-arr{color:var(--dourado);font-size:1.1rem;font-weight:900}
+.tabela{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:.8rem}
+.tabela th{background:var(--verde);color:#fff;padding:.55rem .8rem;text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+.tabela td{padding:.5rem .8rem;border-bottom:1px solid var(--borda);color:var(--txt2)}
+.tabela tr:nth-child(even) td{background:#0d160d}
+.tabela .ok{color:#69f0ae;font-weight:700}
+.tabela .nao{color:#ef9a9a;font-weight:700}
+
+/* BIZUS */
+.bizu-card{background:var(--card);border:1px solid var(--borda);border-radius:12px;margin-bottom:1rem;overflow:hidden}
+.bizu-header{background:#1a1a00;border-bottom:1px solid #3a3a00;padding:.8rem 1.1rem;display:flex;align-items:center;gap:.7rem;cursor:pointer}
+.bizu-header .tag{background:var(--dourado);color:#000;font-size:.65rem;font-weight:800;padding:.2rem .6rem;border-radius:4px;text-transform:uppercase;letter-spacing:.06em}
+.bizu-header h4{font-size:.85rem;font-weight:700;color:#fff}
+.bizu-body{padding:1rem 1.2rem;font-size:.82rem;color:var(--txt2)}
+.bizu-body .pegadinha{background:#1a0d0d;border-left:3px solid var(--red);border-radius:0 6px 6px 0;padding:.7rem 1rem;margin-bottom:.6rem}
+.bizu-body .correto{background:#0a1a0a;border-left:3px solid var(--green);border-radius:0 6px 6px 0;padding:.7rem 1rem;margin-bottom:.6rem}
+.bizu-body .pegadinha strong{color:#ef9a9a}
+.bizu-body .correto strong{color:#69f0ae}
+
+/* QUESTÕES */
+.q-card{background:var(--card);border:1px solid var(--borda);border-radius:12px;margin-bottom:1.5rem;overflow:hidden}
+.q-header{background:var(--verde);padding:.8rem 1.2rem;display:flex;justify-content:space-between;align-items:center}
+.q-header .q-num{font-weight:900;color:var(--dourado);font-size:.9rem}
+.q-header .q-tema{font-size:.73rem;color:#c8e6c9;text-transform:uppercase;letter-spacing:.05em}
+.q-body{padding:1.2rem}
+.q-enunciado{font-size:.87rem;color:var(--txt);margin-bottom:1.1rem;line-height:1.7}
+.q-opcoes{display:flex;flex-direction:column;gap:.5rem}
+.q-opcao{background:#0a130a;border:1.5px solid var(--borda);border-radius:8px;padding:.7rem 1rem;font-size:.83rem;color:var(--txt2);cursor:pointer;transition:all .2s;display:flex;gap:.7rem;align-items:flex-start}
+.q-opcao:hover{border-color:var(--dourado);background:#0f1a0f}
+.q-opcao.certa{border-color:var(--green);background:#071a07;color:#69f0ae}
+.q-opcao.errada{border-color:var(--red);background:#1a0707;color:#ef9a9a}
+.q-opcao.desabilitada{opacity:.6;cursor:default}
+.q-opcao .letra{font-weight:900;min-width:1.1rem;color:var(--dourado)}
+.q-opcao.certa .letra{color:#69f0ae}
+.q-opcao.errada .letra{color:#ef9a9a}
+.q-gabarito{display:none;margin-top:1.1rem;background:#070f07;border:1px solid var(--borda);border-radius:10px;padding:1.1rem;font-size:.81rem;color:var(--txt2)}
+.q-gabarito.visivel{display:block}
+.q-gabarito h5{color:var(--dourado);font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.7rem}
+.q-gabarito .item-gab{margin-bottom:.6rem;padding:.5rem .8rem;border-radius:6px;border-left:3px solid var(--borda)}
+.q-gabarito .item-gab.c{border-color:var(--green);background:#071207}
+.q-gabarito .item-gab.e{border-color:var(--red);background:#120707}
+.q-gabarito .item-gab .rotulo{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.2rem}
+.q-gabarito .item-gab.c .rotulo{color:#69f0ae}
+.q-gabarito .item-gab.e .rotulo{color:#ef9a9a}
+.q-reiniciar{background:var(--verde);border:none;color:#fff;font-size:.73rem;font-weight:700;padding:.45rem 1rem;border-radius:6px;cursor:pointer;margin-top:.8rem;transition:background .2s}
+.q-reiniciar:hover{background:var(--verde2)}
+
+/* PROGRESS */
+.progress-bar{background:#1a2a1a;border-radius:20px;height:8px;margin-bottom:1.5rem;overflow:hidden}
+.progress-fill{background:linear-gradient(90deg,var(--verde),var(--dourado));height:100%;border-radius:20px;transition:width .4s}
+.progress-txt{font-size:.75rem;color:var(--txt2);text-align:right;margin-top:.3rem}
+
+/* REVISAO */
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-bottom:1.2rem}
+.rev-card{background:var(--card);border:1px solid var(--borda);border-radius:10px;padding:1rem}
+.rev-card h4{color:var(--dourado);font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.6rem;border-bottom:1px solid var(--borda);padding-bottom:.4rem}
+.rev-card li{font-size:.77rem;color:var(--txt2);margin-bottom:.3rem;padding-left:.5rem}
+.rev-card ul{list-style:none;padding-left:0}
+.rev-card li::before{content:"▸ ";color:var(--dourado)}
+.flash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:.9rem;margin-top:1.2rem}
+.flash{background:var(--card);border:1px solid var(--borda);border-radius:10px;padding:1rem;cursor:pointer;transition:all .2s}
+.flash:hover{border-color:var(--dourado)}
+.flash .front{font-size:.82rem;font-weight:700;color:var(--txt);margin-bottom:.5rem}
+.flash .back{font-size:.78rem;color:var(--txt2);display:none;border-top:1px solid var(--borda);padding-top:.5rem;margin-top:.5rem}
+.flash.aberto .back{display:block}
+.flash .ico{float:right;color:var(--dourado);font-size:.75rem}
+
+/* SCORE PANEL */
+.score-panel{background:var(--card);border:1px solid var(--dourado);border-radius:12px;padding:1.2rem;text-align:center;margin-bottom:1.5rem}
+.score-panel .score-num{font-size:2.5rem;font-weight:900;color:var(--dourado)}
+.score-panel .score-txt{font-size:.85rem;color:var(--txt2);margin-top:.3rem}
+
+/* UTILITIES */
+.tag-verde{display:inline-block;background:var(--verde);color:#fff;font-size:.65rem;font-weight:700;padding:.2rem .6rem;border-radius:4px;margin-right:.4rem;margin-bottom:.3rem}
+.tag-dourado{display:inline-block;background:var(--dourado);color:#000;font-size:.65rem;font-weight:700;padding:.2rem .6rem;border-radius:4px;margin-right:.4rem;margin-bottom:.3rem}
+.chip{display:inline-block;background:#0d1a0d;border:1px solid var(--borda);color:var(--txt2);font-size:.72rem;padding:.2rem .6rem;border-radius:4px;margin:.15rem}
+hr{border:none;border-top:1px solid var(--borda);margin:1.2rem 0}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">⚖ MPES T04</span>
+  <a href="#" onclick="ir('inicio')" class="ativo" id="nav-inicio">🏠 Início</a>
+  <a href="#" onclick="ir('teoria')" id="nav-teoria">📚 Teoria Premium</a>
+  <a href="#" onclick="ir('mapas')" id="nav-mapas">🗺 Mapas</a>
+  <a href="#" onclick="ir('bizus')" id="nav-bizus">⚡ Bizus FGV</a>
+  <a href="#" onclick="ir('exercicios')" id="nav-exercicios">🎯 Exercícios</a>
+  <a href="#" onclick="ir('revisao')" id="nav-revisao">🔁 Revisão Final</a>
+</nav>
+
+<!-- ========= INÍCIO ========= -->
+<section id="inicio" class="ativa">
+  <div class="hero-badge">TREINAMENTO 04 · MPES · AGENTE DE APOIO</div>
+  <h1 class="hero-title">Lei nº <span>7.233/2002</span><br>Plano de Carreiras e Vencimentos</h1>
+  <p class="hero-sub">Material imersivo premium — Teoria, mapas mentais, bizus FGV e 17 questões comentadas questão por questão</p>
+  <div class="hero-grid">
+    <div class="hero-card" onclick="ir('teoria')"><div class="ico">📚</div><div class="ttl">Teoria Premium</div><div class="qty">6 módulos • Lei + Doutrina</div></div>
+    <div class="hero-card" onclick="ir('mapas')"><div class="ico">🗺</div><div class="ttl">Mapas e Esquemas</div><div class="qty">Fluxos visuais da lei</div></div>
+    <div class="hero-card" onclick="ir('bizus')"><div class="ico">⚡</div><div class="ttl">Bizus FGV</div><div class="qty">Pegadinhas recorrentes</div></div>
+    <div class="hero-card" onclick="ir('exercicios')"><div class="ico">🎯</div><div class="ttl">Exercícios</div><div class="qty">17 questões comentadas</div></div>
+    <div class="hero-card" onclick="ir('revisao')"><div class="ico">🔁</div><div class="ttl">Revisão Final</div><div class="qty">Flashcards + resumo</div></div>
+  </div>
+  <div class="lei-info">
+    <h4>⚖ Dados da Lei</h4>
+    <p><strong>Lei nº 7.233, de 03 de julho de 2002</strong></p>
+    <p>Plano de Carreiras e Vencimentos dos Servidores Administrativos do Ministério Público do Espírito Santo</p>
+    <p>📌 Régime: <strong>Estatutário (LC nº 46/94)</strong></p>
+    <p>📌 ADI nº 3012 — transitou em julgado em 27/08/2022 (não conhecida por ilegitimidade ativa)</p>
+  </div>
+</section>
+
+<!-- ========= TEORIA ========= -->
+<section id="teoria">
+<div class="container">
+<div class="sec-title"><span class="badge">Teoria Premium</span><h2>Lei nº 7.233/2002 — Comentada</h2></div>
+<div class="mod-tabs">
+  <button class="mod-tab ativo" onclick="modulo('m1',this)">M1 · Fundamentos</button>
+  <button class="mod-tab" onclick="modulo('m2',this)">M2 · Estrutura</button>
+  <button class="mod-tab" onclick="modulo('m3',this)">M3 · Jornada</button>
+  <button class="mod-tab" onclick="modulo('m4',this)">M4 · Promoção</button>
+  <button class="mod-tab" onclick="modulo('m5',this)">M5 · Comissão</button>
+  <button class="mod-tab" onclick="modulo('m6',this)">M6 · Vertical e CEAF</button>
+</div>
+
+<!-- MÓDULO 1 -->
+<div class="mod-content ativo" id="m1">
+<div class="art-card">
+  <div class="art-header"><span class="art-num">Arts. 1º–2º</span><h3>Diretrizes do Plano de Carreiras e Regime Jurídico</h3></div>
+  <div class="art-body">
+    <div class="lei-box">
+      <strong>Art. 1º</strong> O Plano de Carreiras e Vencimentos dos Servidores Administrativos do Ministério Público-ES, passa a vigorar nos termos desta Lei, organizando os cargos de provimento efetivo fundamentado nas diretrizes de:<br>
+      I – qualidade e produtividade dos serviços públicos;<br>
+      II – valorização do servidor;<br>
+      III – qualificação profissional;<br>
+      <strong>IV – crescimento funcional baseado no mérito próprio;</strong><br>
+      <strong>V – quantitativo restrito às reais necessidades da estrutura organizacional;</strong><br>
+      VI – isonomia de vencimentos;<br>
+      VII – vencimentos compatíveis com a função.<br><br>
+      <strong>Art. 2º</strong> Os servidores administrativos do MPES são regidos pelos ditames da <strong>Lei Complementar Estadual nº 46, de 31/01/1994</strong> e pelos dispositivos desta Lei.
+    </div>
+    <div class="info-block doutrina"><h5>💡 Comentário Doutrinário</h5>
+      <p>O plano não foi criado apenas para dar aumentos, mas para organizar o serviço com foco no <strong>mérito</strong>: o servidor cresce porque se qualifica e trabalha bem — não apenas porque o tempo passou. O órgão mantém um quadro enxuto (<em>quantitativo restrito</em>), evitando inchaço da máquina pública. Atenção: os servidores do MPES têm natureza <strong>estatutária</strong> (régime celetista/CLT é pegadinha clássica).</p>
+    </div>
+    <div class="info-block fato"><h5>📌 Exemplo Fático</h5>
+      <p>Um servidor solicita promoção alegando apenas 10 anos de casa → o RH explica que o plano exige prova de <strong>mérito</strong> (cursos, avaliação). Se o MPES quiser criar mil vagas sem necessidade real, a lei proíbe: o <strong>quantitativo deve ser restrito</strong> às necessidades da estrutura.</p>
+    </div>
+    <div class="info-block peg"><h5>🚨 Pegadinhas FGV</h5>
+      <ul>
+        <li>Trocar <strong>mérito próprio</strong> por "antiguidade/tempo de serviço"</li>
+        <li>Dizer que o regime é <strong>celetista (CLT)</strong> — FALSO: é estatutário (LC 46/94)</li>
+        <li>Afirmar que o plano visa "expansão desenfreada de cargos"</li>
+        <li>Dizer que vencimentos são "desvinculados da função"</li>
+      </ul>
+    </div>
+    <div class="info-block bizu"><h5>🧠 Bizu de Memorização</h5>
+      <p><strong>"Carreira no MPES: Mérito é a chave, necessidade é o limite, LC 46 é o regime."</strong></p>
+    </div>
+  </div>
+</div>
+
+<div class="art-card">
+  <div class="art-header"><span class="art-num">Art. 3º</span><h3>Conceitos Básicos — Parte I: Cargo, Função e Atribuição</h3></div>
+  <div class="art-body">
+    <div class="lei-box">
+      <strong>I – atribuição:</strong> conjunto de tarefas a serem desempenhadas pelo servidor no exercício de cargo efetivo, função de confiança ou cargo em comissão.<br>
+      <strong>II – função:</strong> conjunto de atribuições conferidas a um cargo.<br>
+      <strong>III – cargo:</strong> lugar instituído na organização do serviço público, com denominação própria, atribuições e responsabilidades específicas e pagamento por <strong>pessoa jurídica de direito público</strong>.<br>
+      <strong>IV – cargo efetivo:</strong> ocupado por agente público de natureza permanente, acessível mediante nomeação por <strong>aprovação em concurso</strong>, com <strong>estágio probatório</strong> e avaliações periódicas de desempenho.<br>
+      <strong>V – cargo em comissão:</strong> de <strong>livre nomeação e exoneração</strong> para exercício da função de <strong>direção, chefia e assessoramento</strong> (DCA).
+    </div>
+    <div class="info-block doutrina"><h5>💡 Comentário Doutrinário</h5>
+      <p><strong>Atribuição</strong> = a tarefa. <strong>Função</strong> = o pacote de tarefas. <strong>Cargo</strong> = a cadeira oficial (paga pelo Estado). <strong>Cargo Efetivo</strong> = exige concurso, tem vínculo permanente, estágio probatório. <strong>Cargo em Comissão</strong> = confiança pura, sem concurso, exoneração <em>ad nutum</em> — reservado exclusivamente para DCA.</p>
+    </div>
+    <div class="info-block peg"><h5>🚨 Pegadinhas FGV</h5>
+      <ul>
+        <li>Definir "atribuição" como "lugar" (isso é cargo)</li>
+        <li>Dizer que cargo em comissão exige concurso — FALSO</li>
+        <li>Dizer que cargo em comissão dá estabilidade — FALSO</li>
+        <li>Afirmar que pagamento é por pessoa jurídica de <strong>direito privado</strong> — FALSO (é público)</li>
+      </ul>
+    </div>
+    <div class="info-block bizu"><h5>🧠 Bizu</h5>
+      <p><strong>Atribuição → Função → Cargo → Efetivo (concurso+estágio) / Comissão (DCA, sem concurso)</strong></p>
+    </div>
+  </div>
+</div>
+
+<div class="art-card">
+  <div class="art-header"><span class="art-num">Art. 3º</span><h3>Conceitos Básicos — Parte II: Classe, Nível, Carreira e Grupo</h3></div>
+  <div class="art-body">
+    <div class="lei-box">
+      <strong>VI – cargo de carreira:</strong> cargo de provimento efetivo que se escalona em classes para <strong>acesso privativo</strong> de seus titulares.<br>
+      <strong>VII – classe:</strong> grupo de referências salariais, acessível inicialmente por concurso e, após, por movimentação funcional. Identificada por <strong>algarismo romano</strong> (I, II, III...).<br>
+      <strong>VIII – nível:</strong> escalonamento do cargo efetivo na mesma classe. Representado por <strong>letra</strong> (A, B, C...).<br>
+      <strong>IX – carreira:</strong> agrupamento de todas as classes dos cargos de provimento efetivo, escalonada por <strong>grau de complexidade</strong>.<br>
+      <strong>X – grupo ocupacional:</strong> conjunto de cargos identificados pela similaridade de área de conhecimento ou atuação.
+    </div>
+    <div class="info-block doutrina"><h5>💡 Comentário Doutrinário</h5>
+      <p>A <strong>Carreira</strong> é o todo (o prédio). As <strong>Classes</strong> são os andares (I, II, III — romanos). Os <strong>Níveis</strong> são os degraus dentro do andar (A, B, C — letras). O acesso aos degraus superiores é <strong>privativo dos titulares</strong> — não é aberto ao público.</p>
+    </div>
+    <div class="info-block peg"><h5>🚨 Pegadinhas FGV</h5>
+      <ul>
+        <li>Classe representada por <strong>letra</strong> e nível por <strong>romano</strong> → INVERTIDO</li>
+        <li>Carreira engloba cargos em comissão → FALSO (só efetivos)</li>
+        <li>Acesso aos níveis é aberto ao público → FALSO (privativo dos titulares)</li>
+      </ul>
+    </div>
+    <div class="info-block bizu"><h5>🧠 Bizu</h5>
+      <p><strong>"Classe sobe em romano (I, II, III); nível anda em letras (A, B, C)."</strong></p>
+    </div>
+  </div>
+</div>
+
+<div class="art-card">
+  <div class="art-header"><span class="art-num">Art. 3º</span><h3>Conceitos Básicos — Parte III: Vencimento, Remuneração e Movimentações</h3></div>
+  <div class="art-body">
+    <div class="lei-box">
+      <strong>XI – padrão:</strong> unidade de medida que determina o vencimento inicial de cada classe.<br>
+      <strong>XII – padrão de referência:</strong> valor do padrão 01, classe I, nível "A" do Anexo VII (base de cálculo da tabela).<br>
+      <strong>XIII – vencimento:</strong> retribuição pecuniária, fixada em lei, paga mensalmente pelo exercício do cargo (efetivo, função de confiança ou comissão).<br>
+      <strong>XIV – remuneração:</strong> conjunto dos valores referentes ao <strong>vencimento + vantagens pecuniárias</strong>.<br>
+      <strong>XV – permuta:</strong> mudança de local de trabalho entre dois servidores de <strong>cargos iguais</strong>.<br>
+      <strong>XVI – remoção:</strong> mudança de local de trabalho por <strong>vacância</strong> da lotação.<br>
+      <strong>XVII – promoção:</strong> movimentação do servidor para nível mais elevado.<br>
+      <strong>XVIII – promoção vertical:</strong> crescimento para <strong>classe imediatamente superior</strong>.<br>
+      <strong>XIX – promoção horizontal:</strong> crescimento para <strong>nível mais elevado na mesma classe</strong>.<br>
+      <strong>XX – enquadramento:</strong> ato que <strong>oficializa</strong> a mudança funcional na carreira.<br>
+      <strong>XXI – avaliação de desempenho:</strong> procedimentos para apuração do estágio probatório e avaliação periódica.<br>
+      <strong>XXII – gratificação:</strong> retribuição por <strong>desempenho de funções específicas</strong>.
+    </div>
+    <div class="info-block doutrina"><h5>💡 Comentário Doutrinário</h5>
+      <p><strong>Vencimento</strong> = salário-base (fixado em lei). <strong>Remuneração</strong> = vencimento + todas as vantagens (é o "bolo inteiro"). <strong>Permuta</strong> = troca entre dois servidores de <em>cargos iguais</em> (exige igualdade!). <strong>Remoção</strong> = mudança geográfica por vacância. <strong>Enquadramento</strong> = a portaria que torna tudo oficial.</p>
+    </div>
+    <div class="info-block peg"><h5>🚨 Pegadinhas FGV</h5>
+      <ul>
+        <li>Vencimento e remuneração como sinônimos → FALSO (são distintos)</li>
+        <li>Vencimento exclusivo de efetivos → FALSO (também comissão e funções)</li>
+        <li>Permuta sem exigência de cargos iguais → FALSO</li>
+        <li>Promoção vertical = mesma classe → FALSO (é classe superior)</li>
+        <li>Promoção horizontal = classe superior → FALSO (é mesmo nível)</li>
+      </ul>
+    </div>
+    <div class="info-block bizu"><h5>🧠 Bizu</h5>
+      <p><strong>"Vencimento é a base; remuneração é vencimento + vantagens."</strong><br>
+      <strong>"Horizontal = mesma classe, nível sobe. Vertical = classe sobe."</strong><br>
+      <strong>"Permuta = cargos iguais. Remoção = vacância."</strong></p>
+    </div>
+  </div>
+</div>
+</div><!-- fim m1 -->
+
+<!-- MÓDULO 2 -->
+<div class="mod-content" id="m2">
+<div class="art-card">
+  <div class="art-header"><span class="art-num">Arts. 4º–5º</span><h3>Grupo Ocupacional e Carreiras</h3></div>
+  <div class="art-body">
+    <div class="lei-box">
+      <strong>Art. 4º</strong> Os cargos estão agrupados, segundo a sua natureza, no <strong>grupo ocupacional administrativo</strong>.<br><br>
+      <strong>Art. 5º</strong> O grupo ocupacional administrativo é formado pelas seguintes carreiras e cargos:<br>
+      <strong>I – Carreira Operacional:</strong> cargo de <strong>Agente de Apoio</strong>;<br>
+      <strong>II – Carreira Técnica Operacional:</strong> cargos de <strong>Agente Técnico</strong> e <strong>Agente Especializado</strong>.
+    </div>
+    <div class="info-block doutrina"><h5>💡 Comentário Doutrinário</h5>
+      <p>Estrutura simples e enxuta: uma grande "caixa" (<strong>grupo administrativo</strong>), dividida em duas "gavetas":<br>
+      • <strong>Carreira Operacional</strong> → só o Agente de Apoio<br>
+      • <strong>Carreira Técnica Operacional</strong> → Agente Técnico + Agente Especializado<br>
+      Não existe "Carreira Técnica" isolada nem "Carreira de Apoio". Cuidado com nomes inventados!</p>
+    </div>
+    <div class="info-block peg"><h5>🚨 Pegadinhas FGV</h5>
+      <ul>
+        <li>Inventar uma terceira carreira ou chamar de "Carreira Especializada"</li>
+        <li>Colocar Agente Técnico na Carreira Operacional → FALSO</li>
+        <li>Chamar o grupo de "jurisdicional" → FALSO (é administrativo)</li>
+      </ul>
+    </div>
+    <div class="info-block bizu"><h5>🧠 Bizu</h5>
+      <p><strong>"Grupo = Administrativo. Operacional = Apoio. Técnica Operacional = Técnico + Especializado."</strong></p>
+    </div>
+  </div>
+</div>
+
+<div class="art-card">
+  <div class="art-header"><span class="art-num">Art. 6º</span><h3>Funções, Vedação de Mudança, Rodízio e Lotação</h3></div>
+  <div class="art-body">
+    <div class="lei-box">
+      <strong>Art. 6º</strong> O cargo pode estar dividido em funções específicas da mesma natureza e, neste caso, o provimento é <strong>por função</strong>, ficando <strong>vedado ao servidor mudar de função</strong> no mesmo cargo.<br>
+      <strong>§ 1º</strong> Os cargos possuem descrição detalhada de atribuições no Anexo XVII e no Manual de Descrição dos Cargos.<br>
+      <strong>§ 2º</strong> A área de atuação permite o <strong>rodízio do servidor</strong>, de acordo com a necessidade do serviço.<br>
+      <strong>§ 3º</strong> As funções do cargo podem exigir requisitos profissionais específicos do mesmo ramo de conhecimento.<br>
+      <strong>§ 4º</strong> A localização dos cargos na estrutura organizacional é estabelecida por <strong>resolução do Procurador-Geral de Justiça</strong>.<br>
+      <strong>§ 5º</strong> O quadro de cargos com funções e quantitativos consta do Anexo II.
+    </div>
+    <div class="info-block doutrina"><h5>💡 Comentário Doutrinário</h5>
+      <p><strong>Regra de ouro:</strong> entrou por função, fica na função. Se tomou posse como Agente de Apoio/Função Administrativa, não pode pedir para ir para Microinformática (mesmo sendo o mesmo cargo). Contudo, o chefe pode fazer <strong>rodízio</strong> dentro da mesma área (setores diferentes da mesma função). A definição de onde o cargo fica na estrutura é ato do <strong>PGJ por Resolução</strong> — não precisa de Lei da Assembleia.</p>
+    </div>
+    <div class="info-block peg"><h5>🚨 Pegadinhas FGV</h5>
+      <ul>
+        <li>Mudança de função no mesmo cargo é permitida → FALSO (é VEDADA)</li>
+        <li>Rodízio é proibido → FALSO (é permitido)</li>
+        <li>Lotação definida por Lei da Assembleia → FALSO (é Resolução do PGJ)</li>
+      </ul>
+    </div>
+    <div class="info-block bizu"><h5>🧠 Bizu</h5>
+      <p><strong>"Função é fixa no provimento (vedado mudar). Rodízio é flexível (permitido). Lotação = Resolução do PGJ."</strong></p>
+    </div>
+  </div>
+</div>
+
+<div class="art-card">
+  <div class="art-header"><span class="art-num">Art. 7º</span><h3>Classes e Escolaridade</h3></div>
+  <div class="art-body">
+    <div class="lei-box">
+      <strong>Art. 7º</strong> Os cargos são divididos em classes de acordo com os fatores de complexidade e escolaridade:<br>
+      <strong>I –</strong> classes I a III: função simples e rotineira → <strong>ensino fundamental</strong>;<br>
+      <strong>II –</strong> classes IV a VI: função com certa complexidade → <strong>ensino médio</strong>;<br>
+      <strong>III –</strong> classes VII a IX: função técnica-administrativa complexa → <strong>nível superior completo</strong>;<br>
+      <strong>IV –</strong> classes X a XII: função especializada, altamente complexa → <strong>nível superior + especialização</strong>.<br>
+      <strong>§ 1º</strong> As carreiras administrativas são formadas por 3 classes, cada classe por 8 níveis (<em>ressalvada a última classe: 9 níveis</em>).
+    </div>
+    <div class="info-block doutrina"><h5>💡 Comentário Doutrinário</h5>
+      <p>A lei organiza os cargos em uma "escada" de complexidade crescente, vinculando cada patamar a um nível de escolaridade exigido. A última classe tem <strong>9 níveis</strong> (uma exceção à regra geral de 8).</p>
+    </div>
+  </div>
+</div>
+
+<div class="art-card">
+  <div class="art-header"><span class="art-num">Art. 9º</span><h3>Código do Cargo — 6 Dígitos Alfanuméricos</h3></div>
+  <div class="art-body">
+    <div class="lei-box">
+      <strong>Art. 9º</strong> Os cargos possuem código próprio de identificação formado por <strong>seis dígitos alfanuméricos</strong>:<br>
+      <strong>I –</strong> 1º e 2º dígitos: identificam a <strong>instituição Ministério Público</strong> → letras <strong>M</strong> e <strong>P</strong>;<br>
+      <strong>II –</strong> 3º dígito: indica o <strong>grupo ocupacional</strong>;<br>
+      <strong>III –</strong> 4º dígito: indica o <strong>nível</strong>;<br>
+      <strong>IV –</strong> 5º e 6º dígitos: indicam a <strong>classe</strong> e o <strong>padrão</strong>, respectivamente.<br><br>
+      <strong>§ 4º</strong> Quando o código identifica apenas o cargo (genérico):<br>
+      → para o nível: usa a letra minúscula <strong>"x"</strong><br><br>
+      <strong>§ 5º</strong> Quando identifica o cargo em que o servidor está enquadrado: usa os elementos da sua situação funcional real.
+    </div>
+    <div class="info-block doutrina"><h5>💡 Comentário Doutrinário</h5>
+      <p>O código é o "RG" do cargo. Estrutura:<br>
+      <code>MP . [grupo] . [nível] . [classe+padrão]</code><br>
+      Exemplo no edital: <strong>MP.2.x.04</strong> → "x" indica que é o código genérico (cargo vazio, ainda sem servidor específico). Quando Carlos tomar posse na Classe V, o código passa a refletir sua situação real (sem o "x").</p>
+    </div>
+    <div class="info-block peg"><h5>🚨 Pegadinhas FGV</h5>
+      <ul>
+        <li>Inverter a ordem dos dígitos (ex: MP no final)</li>
+        <li>"x" usado para servidor já empossado → FALSO (é para cargo genérico/vazio)</li>
+        <li>5º e 6º dígitos indicam "nível" → FALSO (indicam classe e padrão)</li>
+        <li>Padrão indica vencimento básico do servidor → FALSO (é o elemento "nível" que faz isso)</li>
+      </ul>
+    </div>
+    <div class="info-block bizu"><h5>🧠 Bizu</h5>
+      <p><strong>MP → grupo → nível (ou "x" se genérico) → classe+padrão</strong><br>
+      "x" = cargo vago/genérico. Sem "x" = servidor real, situação funcional concreta.</p>
+    </div>
+    <div class="esquema">
+      <span class="nodo">[ M ][ P ]</span> · <span class="nodo">[ grupo ]</span> · <span class="nodo">[ nível/"x" ]</span> · <span class="nodo">[ classe ][ padrão ]</span><br>
+      ↳ 1º-2º    ↳ 3º          ↳ 4º                ↳ 5º-6º
+    </div>
+  </div>
+</div>
+</div><!-- fim m2 -->
+
+<!-- MÓDULO 3 -->
+<div class="mod-content" id="m3">
+<div class="art-card">
+  <div class="art-header"><span class="art-num">Arts. 10 e 10-A</span><h3>Jornada de Trabalho</h3></div>
+  <div class="art-body">
+    <div class="lei-box">
+      <strong>Art. 10.</strong> A jornada normal do grupo ocupacional administrativo é de, no máximo, <strong>40 horas semanais</strong> (8h diárias), exceto os casos de <strong>regime de turnos</strong>.<br><br>
+      <strong>Art. 10-A.</strong> Será de até <strong>20 horas semanais</strong> a jornada dos servidores efetivos ocupantes dos cargos de:<br>
+      → Agente Especializado/<strong>Função Médico</strong><br>
+      → Agente Especializado/<strong>Função Médico Psiquiatra</strong><br>
+      → Agente Especializado/<strong>Função Médico do Trabalho</strong>
+    </div>
+    <div class="info-block doutrina"><h5>💡 Comentário Doutrinário</h5>
+      <p>Regra geral = <strong>40h semanais</strong>. Exceção específica para <strong>médicos</strong> = <strong>20h semanais</strong>. A jornada de 40h não é absoluta: o regime de turnos pode diferenciá-la.</p>
+    </div>
+    <div class="info-block peg"><h5>🚨 Pegadinhas FGV</h5>
+      <ul>
+        <li>Médicos com jornada de 40h → FALSO (é 20h)</li>
+        <li>Jornada de 40h é absoluta, sem exceção → FALSO (regime de turnos excepciona)</li>
+        <li>Confundir jornada diária (8h) com semanal (40h)</li>
+      </ul>
+    </div>
+    <div class="info-block bizu"><h5>🧠 Bizu</h5>
+      <p><strong>"Administrativo = 40h. Médico = 20h."</strong></p>
+    </div>
+  </div>
+</div>
+
+<div class="art-card">
+  <div class="art-header"><span class="art-num">Art. 11</span><h3>Serviço Extraordinário (Hora Extra)</h3></div>
+  <div class="art-body">
+    <div class="lei-box">
+      <strong>Art. 11.</strong> A jornada ordinária pode ser estendida em até <strong>2 horas</strong> de serviço extraordinário, salvo nos casos de jornada especial ou regime de turnos, sendo obrigatória a <strong>autorização prévia do Procurador-Geral de Justiça</strong>, e somente para <strong>necessidade do serviço ou força maior</strong>.<br><br>
+      <strong>Parágrafo único.</strong> Em situações excepcionais de necessidade imediata, as horas que excederem à jornada normal podem ser <strong>compensadas por diminuição em dias subsequentes</strong> (banco de horas) — nesse caso, as horas extraordinárias <strong>não são remuneradas</strong>.
+    </div>
+    <div class="info-block doutrina"><h5>💡 Comentário Doutrinário</h5>
+      <p>Três travas legais: (1) Limite = <strong>2 horas</strong> no máximo; (2) Autorização = <strong>PGJ</strong> (não a chefia imediata); (3) Motivo = <strong>força maior ou necessidade do serviço</strong>. O "banco de horas" é permitido: ao invés de pagar em dinheiro, o órgão dá folga em dias posteriores.</p>
+    </div>
+    <div class="info-block peg"><h5>🚨 Pegadinhas FGV</h5>
+      <ul>
+        <li>Limite de 3 ou 4 horas extras → FALSO (limite é 2h)</li>
+        <li>Horas extras obrigatoriamente pagas em dinheiro → FALSO (compensação é permitida)</li>
+        <li>Chefia imediata pode autorizar sozinha → FALSO (autorização é do PGJ)</li>
+      </ul>
+    </div>
+    <div class="info-block bizu"><h5>🧠 Bizu</h5>
+      <p><strong>"Hora extra: máximo 2h + aval do PGJ + pode compensar com folga."</strong></p>
+    </div>
+  </div>
+</div>
+
+<div class="art-card">
+  <div class="art-header"><span class="art-num">Art. 11-A</span><h3>Regime de Plantão</h3></div>
+  <div class="art-body">
+    <div class="lei-box">
+      <strong>Art. 11-A.</strong> O trabalho desenvolvido por servidores no decorrer de <strong>final de semana, feriado ou dia de ponto facultativo</strong>, previamente aprovado pelo <strong>Procurador-Geral de Justiça</strong> e conforme regulamentação específica, caracteriza <strong>regime de plantão</strong>.<br><br>
+      <strong>§ 1º</strong> A gratificação por plantão corresponderá a <strong>1/30 (um trinta avos) da remuneração</strong> do servidor ou <strong>folga</strong>, conforme ato do Procurador-Geral de Justiça.
+    </div>
+    <div class="info-block doutrina"><h5>💡 Comentário Doutrinário</h5>
+      <p>Plantão = trabalho em "dias mortos" (fim de semana, feriado, ponto facultativo). A recompensa pode ser: (a) pagamento = <strong>1/30 da remuneração</strong> (não do vencimento básico!), ou (b) <strong>folga</strong>. Quem decide qual das duas opções é o <strong>ato do PGJ</strong>.</p>
+    </div>
+    <div class="info-block peg"><h5>🚨 Pegadinhas FGV</h5>
+      <ul>
+        <li>Aval da chefia imediata basta → FALSO (precisa do PGJ)</li>
+        <li>1/30 calculado sobre o <strong>vencimento básico</strong> → FALSO (é sobre a <strong>remuneração</strong>)</li>
+        <li>Não pode haver folga, só pagamento → FALSO (folga é opção legal)</li>
+      </ul>
+    </div>
+    <div class="info-block bizu"><h5>🧠 Bizu</h5>
+      <p><strong>"Plantão = fim de semana/feriado. 1/30 da REMUNERAÇÃO ou folga. Aprovação = PGJ."</strong></p>
+    </div>
+  </div>
+</div>
+</div><!-- fim m3 -->
+
+<!-- MÓDULO 4 -->
+<div class="mod-content" id="m4">
+<div class="art-card">
+  <div class="art-header"><span class="art-num">Arts. 12–13</span><h3>Modalidades de Promoção e Periodicidade</h3></div>
+  <div class="art-body">
+    <div class="lei-box">
+      <strong>Art. 12.</strong> A promoção funcional possui duas modalidades:<br>
+      → <strong>Horizontal:</strong> mudança de nível na <strong>mesma classe</strong> do cargo.<br>
+      → <strong>Vertical:</strong> mudança para <strong>classe superior</strong> do mesmo cargo.<br><br>
+      <strong>Art. 13.</strong> O processo de promoção (a partir de 2011) é realizado <strong>anualmente, no mês de junho</strong>, com efeitos financeiros a contar de <strong>1º de junho</strong>, obedecido o <strong>interstício de dois anos</strong> para nova participação.<br>
+      <strong>Parágrafo único.</strong> A data do primeiro processo passa a ser a data oficial para as promoções subsequentes.
+    </div>
+    <div class="info-block doutrina"><h5>💡 Comentário Doutrinário</h5>
+      <p><strong>Horizontal</strong> = anda de lado (muda de letra, mesma classe). <strong>Vertical</strong> = sobe de andar (muda de classe). O processo ocorre <strong>anualmente em junho</strong>. Após ser promovido, o servidor entra em "pedágio" (<em>interstício</em>) e espera <strong>2 anos</strong> para tentar novamente. Os efeitos financeiros são retroativos ao <strong>1º de junho</strong> (não ao mês posterior).</p>
+    </div>
+    <div class="info-block peg"><h5>🚨 Pegadinhas FGV</h5>
+      <ul>
+        <li>Promoção em dezembro, janeiro ou a cada dois anos → FALSO (é anual em junho)</li>
+        <li>Efeitos financeiros a partir de data de publicação → FALSO (é 1º de junho)</li>
+        <li>Interstício de 1 ou 3 anos → FALSO (é 2 anos)</li>
+        <li>Promoção horizontal = classe superior → FALSO (é mesma classe)</li>
+      </ul>
+    </div>
+    <div class="info-block bizu"><h5>🧠 Bizu</h5>
+      <p><strong>"Promoção: anual em junho, efeitos em 1º de junho, interstício de 2 anos."</strong></p>
+    </div>
+  </div>
+</div>
+
+<div class="art-card">
+  <div class="art-header"><span class="art-num">Arts. 18–22</span><h3>Critérios Básicos e Promoção Horizontal</h3></div>
+  <div class="art-body">
+    <div class="lei-box">
+      <strong>Art. 18.</strong> Critérios básicos para promoção:<br>
+      I – ser titular de cargo efetivo e ter cumprido o estágio probatório;<br>
+      II – estar exercendo as reais atribuições do cargo;<br>
+      III – não possuir falta injustificada nos últimos 24 meses;<br>
+      IV – não ter sofrido pena de suspensão ou prisão (com trânsito em julgado) nos últimos 24 meses;<br>
+      V – cumprir os demais critérios de cada modalidade.<br><br>
+      <strong>Art. 19.</strong> O cargo é dividido em <strong>25 níveis</strong>, representados por letras maiúsculas <strong>"A" a "Z"</strong>.<br><br>
+      <strong>Art. 21.</strong> Critérios específicos da promoção horizontal:<br>
+      <strong>I – independe de vagas;</strong><br>
+      II – atingimento do quantitativo mínimo de pontos em cada fator de avaliação;<br>
+      III – não ocorrência de avanço na carreira por pelo menos <strong>dois anos</strong>.<br><br>
+      <strong>Art. 22.</strong> A promoção horizontal ocorre com a mudança de um nível para outro <strong>imediatamente superior na mesma classe</strong> e no mesmo cargo.
+    </div>
+    <div class="info-block doutrina"><h5>💡 Comentário Doutrinário</h5>
+      <p>A promoção horizontal <strong>independe de vagas</strong> (não é necessário esperar alguém sair). Mas exige: (1) bater a pontuação mínima; (2) não ter sido promovido há pelo menos 2 anos. Os 25 níveis vão de <strong>A (maiúsculo) a Z (maiúsculo)</strong>. Cada nível tem vencimento diferente (financeiramente impacta).</p>
+    </div>
+    <div class="info-block peg"><h5>🚨 Pegadinhas FGV</h5>
+      <ul>
+        <li>Promoção horizontal depende de vagas → FALSO (independe)</li>
+        <li>Interstício de 3 anos → FALSO (2 anos)</li>
+        <li>Níveis representados por letras minúsculas → FALSO (maiúsculas)</li>
+        <li>Promoção horizontal = mudança de cargo → FALSO</li>
+        <li>Avanço automático sem pontuação → FALSO</li>
+      </ul>
+    </div>
+    <div class="info-block bizu"><h5>🧠 Bizu</h5>
+      <p><strong>"H horizontal: Independe de vaga + 2 anos de interstício + pontuação mínima."</strong></p>
+    </div>
+  </div>
+</div>
+</div><!-- fim m4 -->
+
+<!-- MÓDULO 5 -->
+<div class="mod-content" id="m5">
+<div class="art-card">
+  <div class="art-header"><span class="art-num">Arts. 14–15</span><h3>Comissão Especial — Competência e Subordinação</h3></div>
+  <div class="art-body">
+    <div class="lei-box">
+      <strong>Art. 14.</strong> Fica criada a <strong>Comissão Especial de Promoção e de Estágio Probatório</strong>, com a competência de desenvolver os processos de:<br>
+      → <strong>Promoção</strong><br>
+      → <strong>Avaliação de desempenho</strong><br>
+      → <strong>Avaliação do estágio probatório</strong><br><br>
+      <strong>Art. 15.</strong> A Comissão Especial fica subordinada diretamente à <strong>Diretoria-Geral</strong>.
+    </div>
+    <div class="info-block doutrina"><h5>💡 Comentário Doutrinário</h5>
+      <p>A Comissão é o "coração administrativo" do servidor. Três competências: promoção, avaliação de desempenho e estágio probatório. Subordina-se à <strong>Diretoria-Geral</strong> (não ao PGJ e não à Corregedoria).</p>
+    </div>
+    <div class="info-block peg"><h5>🚨 Pegadinhas FGV</h5>
+      <ul>
+        <li>Subordinada ao PGJ → FALSO (é à Diretoria-Geral)</li>
+        <li>Subordinada à Corregedoria → FALSO</li>
+        <li>Competência exclusiva para estágio probatório → FALSO (também promoção e desempenho)</li>
+        <li>Duas comissões distintas (uma para promoção, outra para estágio) → FALSO (é uma só)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="art-card">
+  <div class="art-header"><span class="art-num">Arts. 16–17</span><h3>Composição, Mandato e Regulamento</h3></div>
+  <div class="art-body">
+    <div class="lei-box">
+      <strong>Art. 16.</strong> Integram a Comissão Especial:<br>
+      <strong>I –</strong> Diretor-Geral ou seu indicado (membro titular) + 1 suplente indicado pelo DG;<br>
+      <strong>II –</strong> 3 servidores efetivos estáveis, localizados na <strong>Região Metropolitana da Grande Vitória</strong>, indicados pela entidade representativa após processo eletivo (2 titulares + 1 suplente);<br>
+      <strong>III –</strong> 2 representantes da unidade de administração de pessoal (1 titular + 1 suplente);<br>
+      <strong>IV –</strong> 2 representantes do <strong>CEAF</strong> (1 titular + 1 suplente).<br><br>
+      <strong>Art. 17.</strong> Mandato de <strong>dois anos</strong>. Ao final, renova-se <strong>50% dos membros</strong>. Permitida apenas <strong>uma recondução alternada</strong>, exceto o Diretor-Geral (membro nato).<br>
+      <strong>§ 2º</strong> Regulamento próprio aprovado pelo <strong>Procurador-Geral de Justiça</strong>.
+    </div>
+    <div class="info-block doutrina"><h5>💡 Comentário Doutrinário</h5>
+      <p>Composição mista: DG + eleitos pelo sindicato (obrigatoriamente da <strong>Grande Vitória</strong>) + RH + CEAF. Mandato = <strong>2 anos</strong>. Renovação = <strong>50%</strong> (não 100%). Recondução = apenas <strong>uma vez alternada</strong> (exceto DG). Regulamento = aprovado pelo <strong>PGJ</strong> (não pelo DG).</p>
+    </div>
+    <div class="info-block peg"><h5>🚨 Pegadinhas FGV</h5>
+      <ul>
+        <li>Servidores eleitos podem ser do interior → FALSO (devem estar na Grande Vitória)</li>
+        <li>Mandato de 4 anos → FALSO (é 2 anos)</li>
+        <li>Renovação de 100% → FALSO (é 50%)</li>
+        <li>Regulamento aprovado pelo DG → FALSO (é pelo PGJ)</li>
+        <li>DG não tem assento → FALSO (é membro nato)</li>
+      </ul>
+    </div>
+    <div class="info-block bizu"><h5>🧠 Bizu</h5>
+      <p><strong>"Comissão: DG + Grande Vitória + RH + CEAF. Mandato: 2 anos, 50% de renovação. Regulamento: PGJ."</strong></p>
+    </div>
+  </div>
+</div>
+
+<div class="art-card">
+  <div class="art-header"><span class="art-num">Arts. 23–27</span><h3>Fatores de Avaliação — Antiguidade, Profissional e Desempenho</h3></div>
+  <div class="art-body">
+    <div class="lei-box">
+      <strong>Art. 24 – Fator Antiguidade:</strong> tempo de serviço prestado ao MPES. <strong>Excluídos</strong> os períodos de:<br>
+      I – faltas não abonadas;<br>
+      <strong>II – licença para tratar de interesses particulares;</strong><br>
+      III – licença por deslocamento do cônjuge;<br>
+      IV – pena de suspensão no período aquisitivo;<br>
+      V – tempo em outros órgãos (exceto remanejados do Executivo Estadual);<br>
+      VI – outros afastamentos não remunerados.<br><br>
+      <strong>Art. 25 – Fator Profissional:</strong> cursos, conselhos, atuação como instrutor, prêmios, publicações, elogios, cargo em comissão.<br>
+      <strong>§ 2º</strong> Pontos excedentes são <strong>anulados</strong> — proibida acumulação para processos subsequentes.<br>
+      <strong>§ 3º</strong> Os pontos devem ter <strong>relação com a área de atuação</strong> do servidor e o cargo.<br><br>
+      <strong>Art. 26 – Fator Desempenho:</strong> assiduidade + qualidade/produtividade + conhecimento + comunicação + relacionamento + capacidade de realização + apresentação.<br>
+      <strong>§ 2º</strong> Avaliação feita pela <strong>chefia imediata</strong>, com <strong>acompanhamento e conhecimento do servidor</strong>.
+    </div>
+    <div class="info-block peg"><h5>🚨 Pegadinhas FGV</h5>
+      <ul>
+        <li>Licença para interesses particulares <strong>conta</strong> na antiguidade → FALSO (é excluída)</li>
+        <li>Pontos excedentes acumulam para promoções futuras → FALSO (são anulados)</li>
+        <li>Treinamento sem relação com a área conta → FALSO (precisa ter relação)</li>
+        <li>Avaliação feita em segredo, sem conhecimento do servidor → FALSO (servidor acompanha)</li>
+        <li>Avaliação feita pelo setor de RH → FALSO (é pela chefia imediata)</li>
+      </ul>
+    </div>
+    <div class="info-block bizu"><h5>🧠 Bizu</h5>
+      <p><strong>"Licença particular = excluída. Pontos excedentes = anulados. Treinamento sem relação = não conta. Chefia imediata avalia + servidor acompanha."</strong></p>
+    </div>
+  </div>
+</div>
+</div><!-- fim m5 -->
+
+<!-- MÓDULO 6 -->
+<div class="mod-content" id="m6">
+<div class="art-card">
+  <div class="art-header"><span class="art-num">Arts. 28–29</span><h3>Promoção Vertical e Classes</h3></div>
+  <div class="art-body">
+    <div class="lei-box">
+      <strong>Art. 28.</strong> Os cargos se dividem em classes hierárquicas que permitem o crescimento funcional do servidor.<br>
+      <strong>§ 1º</strong> As classes possuem <strong>percentuais diferenciados</strong> que estabelecem os valores dos vencimentos dos níveis.<br>
+      <strong>§ 2º</strong> No processo de promoção vertical, o servidor que completa os níveis horizontais é enquadrado na <strong>classe imediatamente superior</strong>, respeitando a hierarquia das classes e dos níveis, conforme Anexo IV.<br><br>
+      <strong>Art. 29.</strong> A promoção vertical ocorre quando o servidor atinge o <strong>último nível da classe respectiva</strong>, sendo transposto para o <strong>nível inicial de classe superior</strong>, <strong>independente da existência de vaga</strong>, conforme Anexo IV.
+    </div>
+    <div class="info-block doutrina"><h5>💡 Comentário Doutrinário</h5>
+      <p>Exemplo claro: Bruno está na Classe IV, Nível H (último da Classe IV). Ao cumprir seus degraus, será transposto para o <strong>Nível I da Classe V</strong> — independentemente de vaga. A mudança de classe acarreta impacto financeiro real (percentuais diferenciados). A promoção vertical exige esgotar os níveis da classe atual — não acontece automaticamente.</p>
+    </div>
+    <div class="info-block peg"><h5>🚨 Pegadinhas FGV</h5>
+      <ul>
+        <li>Promoção vertical depende de vaga → FALSO (independe)</li>
+        <li>Precisa chegar ao nível "Z" para subir de classe → FALSO (cada classe termina em letras diferentes)</li>
+        <li>Mudança de classe é só simbólica, sem impacto financeiro → FALSO</li>
+        <li>Promoção vertical automática, sem necessidade de esgotar os níveis → FALSO</li>
+      </ul>
+    </div>
+    <div class="info-block bizu"><h5>🧠 Bizu</h5>
+      <p><strong>"Vertical: esgota os níveis da classe → transposição para nível inicial da classe superior, independe de vaga."</strong></p>
+    </div>
+  </div>
+</div>
+
+<div class="art-card">
+  <div class="art-header"><span class="art-num">Art. 53</span><h3>Programa de Aperfeiçoamento Profissional (CEAF)</h3></div>
+  <div class="art-body">
+    <div class="lei-box">
+      <strong>Art. 53.</strong> Fica criado no MPES o <strong>Programa de Aperfeiçoamento Profissional</strong>, de caráter <strong>permanente e contínuo</strong>, <strong>independente da natureza e grau de escolaridade dos cargos</strong>.<br>
+      <strong>§ 1º</strong> O programa fica sob a responsabilidade do <strong>Centro de Estudos e Aperfeiçoamento Funcional (CEAF)</strong>.<br>
+      <strong>§ 2º</strong> Regulamentação deve conter:<br>
+      I – pré-requisitos para participação; II – inscrições; III – avaliação e aproveitamento;<br>
+      IV – sistema de avaliação do servidor treinado no ambiente de trabalho;<br>
+      V – seleção de instrutores; <strong>VI – remuneração para encargo de instrutor</strong>;<br>
+      VII – afastamento para estudo no país ou exterior.<br>
+      <strong>§ 3º</strong> Treinamento introdutório obrigatório para novos concursados (conta no estágio probatório).<br>
+      <strong>§ 4º</strong> Treinamento específico obrigatório para ocupantes de cargo em comissão.
+    </div>
+    <div class="info-block peg"><h5>🚨 Pegadinhas FGV</h5>
+      <ul>
+        <li>Programa de caráter temporário/eventual → FALSO (é permanente e contínuo)</li>
+        <li>Restrito a cargos de ensino superior → FALSO (independe de escolaridade)</li>
+        <li>Responsabilidade da Corregedoria → FALSO (é do CEAF)</li>
+        <li>Vedado remunerar instrutor → FALSO (regulamento deve prever remuneração)</li>
+        <li>Avaliação somente teórica → FALSO (avalia aplicação no ambiente de trabalho)</li>
+      </ul>
+    </div>
+    <div class="info-block bizu"><h5>🧠 Bizu</h5>
+      <p><strong>"CEAF = responsável. Permanente + contínuo + todos os cargos + paga instrutor + avalia no trabalho."</strong></p>
+    </div>
+  </div>
+</div>
+</div><!-- fim m6 -->
+
+</div><!-- container -->
+</section><!-- fim teoria -->
+
+<!-- ========= MAPAS ========= -->
+<section id="mapas">
+<div class="container">
+<div class="sec-title"><span class="badge">Mapas e Esquemas</span><h2>Fluxos Visuais — Lei nº 7.233/2002</h2></div>
+
+<div class="mapa-card">
+  <h3>🗂 Estrutura do Grupo Administrativo</h3>
+  <div class="flow">
+    <div class="flow-box gold">MPES — Grupo Administrativo</div>
+    <div class="flow-arr">▼</div>
+  </div>
+  <div class="flow" style="margin-top:.6rem">
+    <div class="flow-box">Carreira Operacional<br><small>→ Agente de Apoio</small></div>
+    <div style="width:2rem"></div>
+    <div class="flow-box">Carreira Técnica Operacional<br><small>→ Agente Técnico + Agente Especializado</small></div>
+  </div>
+</div>
+
+<div class="mapa-card">
+  <h3>📊 Hierarquia na Carreira</h3>
+  <div class="flow">
+    <div class="flow-box gold">CARREIRA</div>
+    <div class="flow-arr">▶</div>
+    <div class="flow-box">Classes (romanos: I, II, III...)</div>
+    <div class="flow-arr">▶</div>
+    <div class="flow-box">Níveis (letras: A, B, C...)</div>
+  </div>
+  <div style="margin-top:1rem;font-size:.8rem;color:var(--txt2)">
+    ↑ Promoção <strong>Vertical</strong> = muda CLASSE (sobe andar) | ↑ Promoção <strong>Horizontal</strong> = muda NÍVEL (anda letra)
+  </div>
+</div>
+
+<div class="mapa-card">
+  <h3>⏰ Jornada de Trabalho</h3>
+  <table class="tabela">
+    <tr><th>Servidor</th><th>Jornada Semanal</th><th>Observação</th></tr>
+    <tr><td>Grupo Administrativo (geral)</td><td class="ok">40 horas</td><td>Exceto regime de turnos</td></tr>
+    <tr><td>Agente Especializado/Médico</td><td class="ok">20 horas</td><td>Médico, Psiquiatra, Médico do Trabalho</td></tr>
+    <tr><td>Serviço Extraordinário</td><td class="ok">Até +2h</td><td>Autorização PGJ + necessidade/força maior</td></tr>
+    <tr><td>Regime de Plantão</td><td class="ok">Fim de semana/feriado</td><td>1/30 da REMUNERAÇÃO ou folga — aprovado PGJ</td></tr>
+  </table>
+</div>
+
+<div class="mapa-card">
+  <h3>📅 Processo de Promoção</h3>
+  <div class="flow">
+    <div class="flow-box blue">Servidor estável</div>
+    <div class="flow-arr">▶</div>
+    <div class="flow-box">Participar do processo<br>(junho — anualmente)</div>
+    <div class="flow-arr">▶</div>
+    <div class="flow-box gold">Efeitos financeiros: 1º/junho</div>
+  </div>
+  <div class="flow" style="margin-top:.8rem">
+    <div class="flow-box red">Interstício: 2 anos sem nova promoção</div>
+  </div>
+  <table class="tabela" style="margin-top:1rem">
+    <tr><th>Modalidade</th><th>O que muda?</th><th>Depende de vaga?</th></tr>
+    <tr><td>Horizontal</td><td>Nível (letra) — mesma classe</td><td class="ok">NÃO</td></tr>
+    <tr><td>Vertical</td><td>Classe (romano) — esgota os níveis</td><td class="ok">NÃO</td></tr>
+  </table>
+</div>
+
+<div class="mapa-card">
+  <h3>👥 Comissão Especial — Composição</h3>
+  <table class="tabela">
+    <tr><th>Membro</th><th>Quantidade</th><th>Observação</th></tr>
+    <tr><td>Diretor-Geral ou indicado</td><td>1 titular + 1 suplente</td><td>Membro nato</td></tr>
+    <tr><td>Servidores eleitos (sindicato)</td><td>2 titulares + 1 suplente</td><td>Devem estar na Região Metropolitana da Grande Vitória</td></tr>
+    <tr><td>Representantes de RH (pessoal)</td><td>1 titular + 1 suplente</td><td>—</td></tr>
+    <tr><td>Representantes do CEAF</td><td>1 titular + 1 suplente</td><td>—</td></tr>
+  </table>
+  <div style="margin-top:.8rem;font-size:.8rem;color:var(--txt2)">
+    Mandato: <strong>2 anos</strong> | Renovação: <strong>50%</strong> | Recondução: <strong>1× alternada</strong> (DG: membro nato) | Regulamento: <strong>PGJ</strong>
+  </div>
+</div>
+
+<div class="mapa-card">
+  <h3>🏷 Código do Cargo — Anatomia</h3>
+  <div class="esquema" style="font-size:.9rem">
+    <span class="nodo">M</span> <span class="nodo">P</span> . <span class="nodo">[grupo]</span> . <span class="nodo">[nível]</span> . <span class="nodo">[classe]</span><span class="nodo">[padrão]</span>
+    <br>└─1º─┘└─2º─┘   └───3º───┘   └──4º──┘   └───5º───┘└──6º──┘
+    <br>
+    <br>Genérico (cargo vago): nível = <span class="nodo">"x"</span>   |   Servidor empossado: nível real (A, B, C...)
+  </div>
+</div>
+
+<div class="mapa-card">
+  <h3>📈 Fatores de Avaliação — Promoção Horizontal</h3>
+  <div class="flow">
+    <div class="flow-box">Fator Antiguidade<br><small>Tempo de serviço MPES<br>(exclui: licença particular, suspensão...)</small></div>
+    <span style="font-size:1.5rem;color:var(--dourado)">+</span>
+    <div class="flow-box">Fator Profissional<br><small>Cursos, prêmios, instrutor...<br>(relação com área obrigatória)</small></div>
+    <span style="font-size:1.5rem;color:var(--dourado)">+</span>
+    <div class="flow-box">Fator Desempenho<br><small>Chefia imediata avalia<br>+ servidor acompanha</small></div>
+    <div class="flow-arr">=</div>
+    <div class="flow-box gold">Pontuação Total</div>
+  </div>
+</div>
+</div>
+</section>
+
+<!-- ========= BIZUS FGV ========= -->
+<section id="bizus">
+<div class="container">
+<div class="sec-title"><span class="badge">Bizus FGV</span><h2>Pegadinhas Recorrentes — Questão por Questão</h2></div>
+
+<div class="bizu-card">
+  <div class="bizu-header"><span class="tag">Art. 1-2</span><h4>Regime Jurídico e Diretrizes do Plano</h4></div>
+  <div class="bizu-body">
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> "Os servidores do MPES são regidos pela CLT."</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> São servidores <strong>estatutários</strong>, regidos pela LC Estadual nº 46/1994.</div>
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> "O crescimento funcional é baseado na antiguidade."</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> É baseado no <strong>mérito próprio</strong> (inciso IV do Art. 1º).</div>
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> "O plano visa a expansão quantitativa de cargos."</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> O plano visa <strong>quantitativo restrito</strong> às reais necessidades (inciso V).</div>
+  </div>
+</div>
+
+<div class="bizu-card">
+  <div class="bizu-header"><span class="tag">Art. 3º</span><h4>Conceitos Básicos — Troca de Definições</h4></div>
+  <div class="bizu-body">
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> Confundir ATRIBUIÇÃO com CARGO (atribuição é tarefa; cargo é lugar).</div>
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> Cargo em comissão exige concurso e dá estabilidade.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> Cargo em comissão = livre nomeação e exoneração, para DCA, sem concurso, sem estabilidade.</div>
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> CLASSE = letra; NÍVEL = romano.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> CLASSE = romano (I, II, III). NÍVEL = letra (A, B, C).</div>
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> VENCIMENTO = REMUNERAÇÃO (sinônimos).</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> Vencimento = base; Remuneração = vencimento + vantagens.</div>
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> Permuta permite qualquer troca, independente do cargo.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> Permuta exige que os <strong>cargos sejam iguais</strong>.</div>
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> Promoção horizontal = classe superior; Vertical = mesma classe.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> Horizontal = mesma classe, nível sobe. Vertical = classe sobe.</div>
+  </div>
+</div>
+
+<div class="bizu-card">
+  <div class="bizu-header"><span class="tag">Art. 6º</span><h4>Funções, Rodízio e Lotação</h4></div>
+  <div class="bizu-body">
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> Servidor pode mudar de função no mesmo cargo se fizer curso.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> A mudança de função no mesmo cargo é <strong>VEDADA</strong> (Art. 6º, caput).</div>
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> O rodízio dentro da área de atuação é proibido.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> O rodízio é <strong>permitido</strong> (§ 2º).</div>
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> A lotação ideal dos cargos é definida por lei da Assembleia Legislativa.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> É definida por <strong>Resolução do PGJ</strong> (§ 4º).</div>
+  </div>
+</div>
+
+<div class="bizu-card">
+  <div class="bizu-header"><span class="tag">Art. 9º</span><h4>Código do Cargo</h4></div>
+  <div class="bizu-body">
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> 1º e 2º dígitos indicam o grupo ocupacional; 3º indica a instituição MP.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> 1º e 2º = M e P (Ministério Público); 3º = grupo ocupacional.</div>
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> O "x" é usado quando o servidor já está empossado.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> O "x" é usado no código <strong>genérico</strong> (cargo vago). Servidor empossado = situação funcional real.</div>
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> 5º e 6º dígitos indicam o nível.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> 5º = classe; 6º = padrão. O <strong>nível é o 4º dígito</strong>.</div>
+  </div>
+</div>
+
+<div class="bizu-card">
+  <div class="bizu-header"><span class="tag">Arts. 10-11-A</span><h4>Jornada, Hora Extra e Plantão</h4></div>
+  <div class="bizu-body">
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> Médicos do MPES cumprem 40 horas semanais.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> Médicos (Especializado/Médico, Psiquiatra, Médico do Trabalho) = <strong>20h semanais</strong>.</div>
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> A chefia imediata pode autorizar horas extras.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> Autorização é do <strong>PGJ</strong>.</div>
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> Horas extras podem ser de 3h ou 4h.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> Limite é de <strong>2 horas</strong>.</div>
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> Horas extras devem obrigatoriamente ser pagas em dinheiro.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> Podem ser compensadas com <strong>folga em dias subsequentes</strong>.</div>
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> Gratificação de plantão = 1/30 do vencimento básico.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> É 1/30 da <strong>REMUNERAÇÃO</strong> (não só do vencimento).</div>
+  </div>
+</div>
+
+<div class="bizu-card">
+  <div class="bizu-header"><span class="tag">Arts. 12-22</span><h4>Promoção Horizontal</h4></div>
+  <div class="bizu-body">
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> Promoção anual em dezembro ou a cada 2 anos.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> Anual em <strong>junho</strong>, com efeitos em <strong>1º de junho</strong>.</div>
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> Interstício de 1 ano ou 3 anos.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> Interstício = <strong>2 anos</strong>.</div>
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> Promoção horizontal depende de vagas.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> <strong>Independe de vagas</strong>.</div>
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> Níveis representados por letras minúsculas.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> São 25 níveis com letras <strong>MAIÚSCULAS</strong> (A a Z).</div>
+  </div>
+</div>
+
+<div class="bizu-card">
+  <div class="bizu-header"><span class="tag">Arts. 14-17</span><h4>Comissão Especial</h4></div>
+  <div class="bizu-body">
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> Comissão subordinada ao PGJ ou à Corregedoria.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> Subordinada à <strong>Diretoria-Geral</strong>.</div>
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> Servidores eleitos podem ser do interior do Estado.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> Devem estar na <strong>Região Metropolitana da Grande Vitória</strong>.</div>
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> Mandato de 4 anos e renovação de 100%.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> Mandato de <strong>2 anos</strong>, renovação de <strong>50%</strong>.</div>
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> Regulamento aprovado pelo Diretor-Geral.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> Aprovado pelo <strong>PGJ</strong>.</div>
+  </div>
+</div>
+
+<div class="bizu-card">
+  <div class="bizu-header"><span class="tag">Arts. 23-27</span><h4>Fatores de Avaliação</h4></div>
+  <div class="bizu-body">
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> Licença para tratar de interesses particulares conta na antiguidade.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> É <strong>excluída</strong> da contagem (Art. 24, parágrafo único, II).</div>
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> Pontos profissionais excedentes acumulam para o próximo processo.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> São <strong>anulados</strong> — proibida acumulação.</div>
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> Qualquer treinamento conta, independente da área.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> O treinamento deve ter <strong>relação com a área de atuação</strong> do servidor.</div>
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> Avaliação de desempenho feita em segredo, sem conhecimento do servidor.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> Feita pela chefia imediata, com <strong>acompanhamento e conhecimento do servidor</strong>.</div>
+  </div>
+</div>
+
+<div class="bizu-card">
+  <div class="bizu-header"><span class="tag">Arts. 28-29 e 53</span><h4>Promoção Vertical e CEAF</h4></div>
+  <div class="bizu-body">
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> Promoção vertical depende de vaga.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> <strong>Independe de vaga</strong>.</div>
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> Servidor precisa chegar ao nível Z para subir de classe.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> Cada classe termina em uma letra específica (ex: Classe IV termina em H), conforme Anexo IV.</div>
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> Programa de Aperfeiçoamento é restrito a cargos de ensino superior.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> Alcança <strong>todos os cargos, independente de escolaridade</strong>.</div>
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> Responsabilidade do programa é da Corregedoria.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> Responsabilidade do <strong>CEAF</strong>.</div>
+    <div class="pegadinha"><strong>❌ PEGADINHA:</strong> A lei proíbe remunerar os instrutores.</div>
+    <div class="correto"><strong>✅ CORRETO:</strong> O regulamento deve prever <strong>remuneração para encargo de instrutor</strong> (§ 2º, VI).</div>
+  </div>
+</div>
+
+</div>
+</section>
+
+<!-- ========= EXERCÍCIOS ========= -->
+<section id="exercicios">
+<div class="container">
+<div class="sec-title"><span class="badge">Exercícios Imersivos</span><h2>17 Questões Comentadas — Treinamento 04</h2></div>
+
+<div class="score-panel" id="scorePainel" style="display:none">
+  <div class="score-num" id="scoreNum">0/17</div>
+  <div class="score-txt">Questões respondidas corretamente</div>
+</div>
+
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+<div class="progress-txt" id="progressTxt">0 de 17 respondidas</div>
+
+<!-- Q01 -->
+<div class="q-card" id="q1">
+  <div class="q-header"><span class="q-num">Q01 — Inédita (Estilo FGV)</span><span class="q-tema">Arts. 1º–2º · Diretrizes e Regime Jurídico</span></div>
+  <div class="q-body">
+    <p class="q-enunciado">Em um curso de formação para os novos servidores administrativos do Ministério Público do Estado do Espírito Santo (MPES), o instrutor destaca a importância de compreender a base normativa que rege a vida funcional da categoria. Ao abordar a Lei nº 7.233/2002, que estabelece o Plano de Carreiras e Vencimentos, o instrutor questiona a turma sobre as diretrizes estruturantes do plano e o regime jurídico aplicável aos servidores da instituição. Com base nas disposições preliminares da referida lei, assinale a afirmativa correta.</p>
+    <div class="q-opcoes">
+      <div class="q-opcao" onclick="responder(1,'A',this)"><span class="letra">A</span>O Plano de Carreiras e Vencimentos organiza os cargos de provimento efetivo fundamentando-se, dentre outras diretrizes, no crescimento funcional baseado no mérito próprio e na manutenção de um quantitativo de cargos restrito às reais necessidades da estrutura organizacional.</div>
+      <div class="q-opcao" onclick="responder(1,'B',this)"><span class="letra">B</span>Os servidores administrativos do Ministério Público do Estado do Espírito Santo são regidos pelos ditames da Consolidação das Leis do Trabalho (CLT), garantindo-se o crescimento funcional baseado estritamente no tempo de serviço.</div>
+      <div class="q-opcao" onclick="responder(1,'C',this)"><span class="letra">C</span>O Plano de Carreiras estrutura-se na premissa do crescimento funcional subsidiário, sendo orientado pela expansão quantitativa de cargos para além das necessidades da estrutura organizacional a fim de garantir a plena valorização do servidor público.</div>
+      <div class="q-opcao" onclick="responder(1,'D',this)"><span class="letra">D</span>A organização dos cargos de provimento em comissão do MPES é o foco central da Lei nº 7.233/2002, que estabelece a isonomia de vencimentos e a qualificação profissional como diretrizes exclusivas para funções de confiança.</div>
+      <div class="q-opcao" onclick="responder(1,'E',this)"><span class="letra">E</span>Os servidores administrativos do MPES são regidos pelos ditames da Lei Complementar Estadual nº 46/1994, sendo uma das diretrizes do plano a fixação de vencimentos desvinculados e incompatíveis com a função exercida, a fim de prestigiar a produtividade genérica.</div>
+    </div>
+    <div class="q-gabarito" id="gab1">
+      <h5>📋 Gabarito Comentado — Alternativa A (Correta)</h5>
+      <div class="item-gab c"><div class="rotulo">✅ A — CORRETA</div>Reflete com precisão os incisos IV e V do Art. 1º. O legislador capixaba estruturou a carreira com foco na meritocracia e na eficiência administrativa (quantitativo restrito).</div>
+      <div class="item-gab e"><div class="rotulo">❌ B — ERRADA</div>Os servidores não são celetistas (CLT). São estatutários, regidos pela LC nº 46/1994. E o crescimento é baseado em mérito, não em tempo de serviço.</div>
+      <div class="item-gab e"><div class="rotulo">❌ C — ERRADA</div>Inverte frontalmente o princípio da eficiência. O plano não prega "expansão quantitativa para além das necessidades" — pelo contrário, o quantitativo deve ser enxuto.</div>
+      <div class="item-gab e"><div class="rotulo">❌ D — ERRADA</div>O foco da Lei nº 7.233/2002 é organizar os cargos de provimento efetivo (concurso público), não os cargos em comissão.</div>
+      <div class="item-gab e"><div class="rotulo">❌ E — ERRADA</div>Embora a primeira parte esteja correta (LC 46/94), a segunda é falsa: a lei garante vencimentos <strong>compatíveis</strong> com a função (inciso VII), não desvinculados.</div>
+      <button class="q-reiniciar" onclick="reiniciar(1)">🔄 Tentar novamente</button>
+    </div>
+  </div>
+</div>
+
+<!-- Q02 -->
+<div class="q-card" id="q2">
+  <div class="q-header"><span class="q-num">Q02 — Estilo FGV</span><span class="q-tema">Art. 3º · Cargo efetivo vs. comissão</span></div>
+  <div class="q-body">
+    <p class="q-enunciado">Marcela, recém-aprovada no concurso público do Ministério Público do Estado do Espírito Santo (MPES), está lendo o manual de ambientação do órgão e encontra dificuldades para diferenciar certos institutos jurídicos da seara administrativa. Ela procura o setor de Recursos Humanos para esclarecer as distinções técnicas entre atribuição, função, cargo efetivo e cargo em comissão. Com base nas definições dos conceitos básicos previstos no Art. 3º da Lei nº 7.233/2002, assinale a afirmativa correta.</p>
+    <div class="q-opcoes">
+      <div class="q-opcao" onclick="responder(2,'A',this)"><span class="letra">A</span>A atribuição constitui o lugar instituído na organização do serviço público, com denominação própria, exigindo-se o pagamento por pessoa jurídica de direito privado para o seu regular provimento.</div>
+      <div class="q-opcao" onclick="responder(2,'B',this)"><span class="letra">B</span>O cargo efetivo é aquele a ser ocupado por agente público de natureza permanente, acessível mediante nomeação em virtude de aprovação em concurso de provas ou de provas e títulos, com sujeição a estágio probatório e avaliações periódicas de desempenho.</div>
+      <div class="q-opcao" onclick="responder(2,'C',this)"><span class="letra">C</span>O cargo em comissão destina-se ao exercício de atividades de rotina e de execução material, sendo provido mediante concurso público de provas e garantindo ao seu titular a estabilidade após o estágio probatório.</div>
+      <div class="q-opcao" onclick="responder(2,'D',this)"><span class="letra">D</span>A função corresponde ao lugar instituído na organização do serviço público, com denominação genérica, não exigindo responsabilidades específicas e dispensando a figura de um titular formal para o seu exercício.</div>
+      <div class="q-opcao" onclick="responder(2,'E',this)"><span class="letra">E</span>O cargo é conceituado legalmente como o mero conjunto de tarefas a serem desempenhadas pelo servidor, seja no exercício de cargo efetivo ou função de confiança, caracterizando-se pela ausência de pagamento por ente de direito público.</div>
+    </div>
+    <div class="q-gabarito" id="gab2">
+      <h5>📋 Gabarito Comentado — Alternativa B (Correta)</h5>
+      <div class="item-gab e"><div class="rotulo">❌ A — ERRADA</div>O "lugar instituído" é a definição de CARGO (inciso III), não de atribuição. Além disso, o pagamento é por pessoa jurídica de <strong>direito público</strong>, não privado.</div>
+      <div class="item-gab c"><div class="rotulo">✅ B — CORRETA</div>Transcrição literal do inciso IV. Destaca os 3 pilares do cargo efetivo: permanência, concurso público e estágio probatório + avaliações periódicas.</div>
+      <div class="item-gab e"><div class="rotulo">❌ C — ERRADA</div>Cargo em comissão não exige concurso (é de livre nomeação — ad nutum), não dá estabilidade e é reservado exclusivamente para DCA (direção, chefia e assessoramento).</div>
+      <div class="item-gab e"><div class="rotulo">❌ D — ERRADA</div>A alternativa descreve cargo, não função. A função (inciso II) é o conjunto de atribuições conferidas a um cargo, exige denominação própria e titular formal.</div>
+      <div class="item-gab e"><div class="rotulo">❌ E — ERRADA</div>O "conjunto de tarefas" é a ATRIBUIÇÃO (inciso I), não cargo. O cargo exige obrigatoriamente pagamento pela pessoa jurídica de direito público.</div>
+      <button class="q-reiniciar" onclick="reiniciar(2)">🔄 Tentar novamente</button>
+    </div>
+  </div>
+</div>
+
+<!-- Q03 -->
+<div class="q-card" id="q3">
+  <div class="q-header"><span class="q-num">Q03 — Estilo FGV</span><span class="q-tema">Art. 3º · Classe, Nível, Carreira e Grupo Ocupacional</span></div>
+  <div class="q-body">
+    <p class="q-enunciado">João, recém-empossado como servidor administrativo do Ministério Público do Estado do Espírito Santo (MPES), passou a analisar a legislação do seu órgão para compreender as regras de sua futura progressão funcional. Ao ler a lei, deparou-se com termos técnicos estruturais, observando que o seu enquadramento envolvia algarismos romanos e letras, além de menções a áreas de conhecimento similares e escalonamento por complexidade. Com base nos conceitos básicos do Plano de Carreiras e Vencimentos (Art. 3º da Lei nº 7.233/2002), assinale a afirmativa correta.</p>
+    <div class="q-opcoes">
+      <div class="q-opcao" onclick="responder(3,'A',this)"><span class="letra">A</span>A classe é o escalonamento do cargo efetivo na mesma referência salarial, sendo representada exclusivamente por letras para fins de progressão funcional.</div>
+      <div class="q-opcao" onclick="responder(3,'B',this)"><span class="letra">B</span>O grupo ocupacional corresponde ao agrupamento de todas as classes dentre os cargos de provimento em comissão, escalonado de acordo com o grau de complexidade das atribuições.</div>
+      <div class="q-opcao" onclick="responder(3,'C',this)"><span class="letra">C</span>O cargo de carreira é conceituado como qualquer cargo de provimento efetivo ou em comissão que se escalona em classes para o acesso público e irrestrito de quaisquer interessados.</div>
+      <div class="q-opcao" onclick="responder(3,'D',this)"><span class="letra">D</span>A carreira é o agrupamento de todas as classes dentre os cargos de provimento efetivo, escalonada de acordo com o grau de complexidade das atribuições e responsabilidades.</div>
+      <div class="q-opcao" onclick="responder(3,'E',this)"><span class="letra">E</span>O nível é um grupo de referências salariais de um cargo efetivo da carreira, acessível inicialmente por concurso público e, posteriormente, por movimentação funcional, sendo identificado por algarismo romano.</div>
+    </div>
+    <div class="q-gabarito" id="gab3">
+      <h5>📋 Gabarito Comentado — Alternativa D (Correta)</h5>
+      <div class="item-gab e"><div class="rotulo">❌ A — ERRADA</div>Inverte: a CLASSE é identificada por algarismo ROMANO (não letras). A alternativa descreve o NÍVEL (escalonamento na mesma classe, representado por letra).</div>
+      <div class="item-gab e"><div class="rotulo">❌ B — ERRADA</div>Grupo ocupacional não agrupa cargos em comissão. São cargos de mesma área de conhecimento/atuação. E a CARREIRA é quem agrega todas as classes dos efetivos.</div>
+      <div class="item-gab e"><div class="rotulo">❌ C — ERRADA</div>Cargo de carreira é exclusivo de provimento efetivo (sem comissão). O acesso aos degraus superiores é PRIVATIVO dos titulares, não aberto ao público.</div>
+      <div class="item-gab c"><div class="rotulo">✅ D — CORRETA</div>Transcrição exata do inciso IX (redação da Lei nº 11.023/2019). Carreira = conjunto de classes dos efetivos, escalonada por complexidade crescente.</div>
+      <div class="item-gab e"><div class="rotulo">❌ E — ERRADA</div>Descreve a CLASSE (inciso VII), mas atribui erroneamente ao NÍVEL. O nível (inciso VIII) é apenas o escalonamento horizontal dentro da classe, representado por LETRA.</div>
+      <button class="q-reiniciar" onclick="reiniciar(3)">🔄 Tentar novamente</button>
+    </div>
+  </div>
+</div>
+
+<!-- Q04 -->
+<div class="q-card" id="q4">
+  <div class="q-header"><span class="q-num">Q04 — Estilo FGV</span><span class="q-tema">Art. 3º · Vencimento, Remuneração e Permuta</span></div>
+  <div class="q-body">
+    <p class="q-enunciado">Durante um simulado aplicado a uma turma de 565 alunos focados no concurso administrativo do Ministério Público do Estado do Espírito Santo (MPES), exigiu-se o conhecimento preciso dos termos técnicos que balizam a folha de pagamento e a movimentação interna da carreira. Na situação hipotética apresentada aos examinandos, um servidor analisa o seu contracheque para entender a diferença entre a sua parcela base e o valor total depositado, enquanto também busca as regras legais para trocar de lotação com outro colega do órgão. Com base na Seção I (Dos Conceitos Básicos) da Lei nº 7.233/2002, assinale a afirmativa correta.</p>
+    <div class="q-opcoes">
+      <div class="q-opcao" onclick="responder(4,'A',this)"><span class="letra">A</span>A permuta consiste na mudança de local de trabalho entre quaisquer dois servidores do órgão, sendo autorizada independentemente da igualdade entre os cargos ocupados por eles.</div>
+      <div class="q-opcao" onclick="responder(4,'B',this)"><span class="letra">B</span>O padrão é o conceito que corresponde estritamente ao valor base do padrão 01, classe I, nível "A", atuando como o fator que determina os valores de toda a tabela.</div>
+      <div class="q-opcao" onclick="responder(4,'C',this)"><span class="letra">C</span>O vencimento é a retribuição pecuniária fixa, paga mensalmente de forma exclusiva aos ocupantes de cargos efetivos, sendo vedada a sua aplicação aos ocupantes de funções de confiança ou cargos em comissão.</div>
+      <div class="q-opcao" onclick="responder(4,'D',this)"><span class="letra">D</span>A remuneração é conceituada expressamente como o conjunto dos valores referentes ao vencimento e às vantagens pecuniárias conferidas ao servidor.</div>
+      <div class="q-opcao" onclick="responder(4,'E',this)"><span class="letra">E</span>O vencimento e a remuneração representam o mesmo instituto jurídico para a legislação do MPES, englobando a totalidade das parcelas recebidas pelo servidor em virtude do exercício do cargo efetivo.</div>
+    </div>
+    <div class="q-gabarito" id="gab4">
+      <h5>📋 Gabarito Comentado — Alternativa D (Correta)</h5>
+      <div class="item-gab e"><div class="rotulo">❌ A — ERRADA</div>Permuta exige cargos IGUAIS (inciso XV). Não é qualquer troca entre quaisquer servidores.</div>
+      <div class="item-gab e"><div class="rotulo">❌ B — ERRADA</div>O conceito descrito é o do PADRÃO DE REFERÊNCIA (inciso XII), não do padrão genérico. O padrão (inciso XI) é apenas a unidade de medida do vencimento inicial de cada classe.</div>
+      <div class="item-gab e"><div class="rotulo">❌ C — ERRADA</div>O vencimento não é exclusivo de efetivos. O inciso XIII inclui explicitamente "cargo efetivo, função de confiança ou cargo em comissão".</div>
+      <div class="item-gab c"><div class="rotulo">✅ D — CORRETA</div>Transcrição exata do inciso XIV. Remuneração = Vencimento + Vantagens pecuniárias.</div>
+      <div class="item-gab e"><div class="rotulo">❌ E — ERRADA</div>Vencimento e remuneração são institutos distintos. O vencimento é a base; a remuneração é o total (vencimento + vantagens).</div>
+      <button class="q-reiniciar" onclick="reiniciar(4)">🔄 Tentar novamente</button>
+    </div>
+  </div>
+</div>
+
+<!-- Q05 -->
+<div class="q-card" id="q5">
+  <div class="q-header"><span class="q-num">Q05 — Estilo FGV</span><span class="q-tema">Art. 3º · Promoção horizontal/vertical, remoção e enquadramento</span></div>
+  <div class="q-body">
+    <p class="q-enunciado">Augusto, servidor efetivo do órgão, obteve inicialmente crescimento funcional para um nível mais elevado dentro da mesma classe em que se encontrava. Meses depois, diante da vacância de uma lotação em outra Promotoria de Justiça, Augusto solicitou e obteve a mudança de seu local de trabalho. Por fim, após anos de qualificação, o servidor logrou crescimento funcional para a classe imediatamente superior, fato que foi devidamente oficializado pela Administração Pública. À luz dos conceitos básicos da Lei nº 7.233/2002, assinale a afirmativa correta sobre os institutos jurídicos aplicados à trajetória de Augusto.</p>
+    <div class="q-opcoes">
+      <div class="q-opcao" onclick="responder(5,'A',this)"><span class="letra">A</span>O crescimento funcional para nível mais elevado dentro da mesma classe configura promoção vertical, sendo a mudança de local de trabalho por vacância denominada permuta.</div>
+      <div class="q-opcao" onclick="responder(5,'B',this)"><span class="letra">B</span>A mudança de local de trabalho decorrente da vacância da lotação de servidor caracteriza-se como remoção, e o ato que oficializa as mudanças funcionais na carreira de Augusto é o enquadramento.</div>
+      <div class="q-opcao" onclick="responder(5,'C',this)"><span class="letra">C</span>O crescimento funcional para a classe imediatamente superior é conceituado legalmente como promoção horizontal, o qual prescinde de um ato formal de enquadramento para ser oficializado.</div>
+      <div class="q-opcao" onclick="responder(5,'D',this)"><span class="letra">D</span>A primeira movimentação de Augusto para nível mais elevado dentro da mesma classe constitui promoção vertical, ao passo que o instituto da remoção se aplica exclusivamente à mudança funcional de carreira.</div>
+      <div class="q-opcao" onclick="responder(5,'E',this)"><span class="letra">E</span>O ato que oficializa a mudança funcional de Augusto na carreira é denominado puramente promoção, instituto que abrange de forma genérica a mudança de local de trabalho quando há vacância.</div>
+    </div>
+    <div class="q-gabarito" id="gab5">
+      <h5>📋 Gabarito Comentado — Alternativa B (Correta)</h5>
+      <div class="item-gab e"><div class="rotulo">❌ A — ERRADA</div>Crescimento na mesma classe = promoção HORIZONTAL (não vertical). Mudança por vacância = REMOÇÃO (não permuta — permuta exige cargos iguais e troca simultânea).</div>
+      <div class="item-gab c"><div class="rotulo">✅ B — CORRETA</div>Diagnóstico perfeito: (1) mudança por vacância = REMOÇÃO; (2) ato que torna oficial a mudança funcional = ENQUADRAMENTO.</div>
+      <div class="item-gab e"><div class="rotulo">❌ C — ERRADA</div>Crescimento para classe SUPERIOR = promoção VERTICAL (não horizontal). E o enquadramento não é dispensável — é obrigatório para oficializar.</div>
+      <div class="item-gab e"><div class="rotulo">❌ D — ERRADA</div>Crescimento na mesma classe = promoção HORIZONTAL (não vertical). E remoção é mudança geográfica/física, não "mudança funcional de carreira".</div>
+      <div class="item-gab e"><div class="rotulo">❌ E — ERRADA</div>O ato que oficializa é o ENQUADRAMENTO (não simplesmente "promoção"). E promoção não abrange mudança de local — isso é remoção.</div>
+      <button class="q-reiniciar" onclick="reiniciar(5)">🔄 Tentar novamente</button>
+    </div>
+  </div>
+</div>
+
+<!-- Q06 -->
+<div class="q-card" id="q6">
+  <div class="q-header"><span class="q-num">Q06 — Estilo FGV</span><span class="q-tema">Art. 3º · Avaliação de desempenho vs. gratificação</span></div>
+  <div class="q-body">
+    <p class="q-enunciado">Um servidor recém-empossado no Ministério Público do Estado do Espírito Santo (MPES) procura o setor de Recursos Humanos para compreender as diferenças entre os instrumentos de controle de produtividade da carreira e os incentivos financeiros previstos na legislação de regência. Ele possui dúvidas específicas sobre como ocorrerá a avaliação do seu estágio probatório e as hipóteses de recebimento de parcelas remuneratórias extras. À luz da Seção I (Dos Conceitos Básicos) da Lei nº 7.233/2002, assinale a afirmativa correta.</p>
+    <div class="q-opcoes">
+      <div class="q-opcao" onclick="responder(6,'A',this)"><span class="letra">A</span>A gratificação consiste na retribuição pecuniária base fixada em lei e paga mensalmente ao servidor em virtude do exercício do seu cargo efetivo, independentemente do desempenho de atribuições extraordinárias.</div>
+      <div class="q-opcao" onclick="responder(6,'B',this)"><span class="letra">B</span>A avaliação de desempenho é o conjunto de procedimentos administrativos destinados exclusivamente à avaliação periódica dos servidores estáveis do órgão, não se prestando à apuração do aproveitamento durante o estágio probatório.</div>
+      <div class="q-opcao" onclick="responder(6,'C',this)"><span class="letra">C</span>A avaliação de desempenho abrange o conjunto de procedimentos administrativos destinados tanto à apuração do aproveitamento do estágio probatório pelo servidor quanto à avaliação periódica de seu desempenho, ao passo que a gratificação é a retribuição pecuniária conferida ao servidor por desempenho de funções específicas.</div>
+      <div class="q-opcao" onclick="responder(6,'D',this)"><span class="letra">D</span>A avaliação de desempenho constitui a unidade de medida que determina a movimentação horizontal do servidor, enquanto a gratificação representa a parcela única de remuneração paga pela chefia direta como forma de assistência judiciária.</div>
+      <div class="q-opcao" onclick="responder(6,'E',this)"><span class="letra">E</span>A gratificação engloba a totalidade das vantagens pecuniárias e do vencimento básico conferidos ao servidor, sendo concedida apenas após a aprovação final na avaliação de desempenho do estágio probatório.</div>
+    </div>
+    <div class="q-gabarito" id="gab6">
+      <h5>📋 Gabarito Comentado — Alternativa C (Correta)</h5>
+      <div class="item-gab e"><div class="rotulo">❌ A — ERRADA</div>A descrição da retribuição pecuniária base fixada em lei é o VENCIMENTO (inciso XIII), não a gratificação.</div>
+      <div class="item-gab e"><div class="rotulo">❌ B — ERRADA</div>A avaliação de desempenho tem dupla finalidade: avaliação periódica dos estáveis E avaliação do estágio probatório (inciso XXI). Não é exclusiva para estáveis.</div>
+      <div class="item-gab c"><div class="rotulo">✅ C — CORRETA</div>Condensa perfeitamente os incisos XXI e XXII. Avaliação de desempenho = dupla função (estágio + periódica). Gratificação = paga por desempenho de funções específicas.</div>
+      <div class="item-gab e"><div class="rotulo">❌ D — ERRADA</div>A unidade de medida do salário inicial é o PADRÃO (não avaliação). E gratificação não é "assistência judiciária" — é retribuição por funções específicas.</div>
+      <div class="item-gab e"><div class="rotulo">❌ E — ERRADA</div>O total das vantagens + vencimento é a REMUNERAÇÃO (inciso XIV), não gratificação. E a gratificação não depende de aprovação no estágio probatório.</div>
+      <button class="q-reiniciar" onclick="reiniciar(6)">🔄 Tentar novamente</button>
+    </div>
+  </div>
+</div>
+
+<!-- Q07 -->
+<div class="q-card" id="q7">
+  <div class="q-header"><span class="q-num">Q07 — Estilo FGV</span><span class="q-tema">Arts. 4º–5º · Grupo Ocupacional e Carreiras</span></div>
+  <div class="q-body">
+    <p class="q-enunciado">Durante um processo de auditoria interna no setor de Recursos Humanos do Ministério Público do Estado do Espírito Santo (MPES), a comissão responsável necessitou mapear a estrutura basilar de cargos da Instituição para fins de readequação e controle do quadro de pessoal. Considerando a literalidade das disposições da Seção II (Do Grupo Ocupacional e dos Cargos) da Lei nº 7.233/2002, assinale a afirmativa correta sobre a organização do quadro de servidores administrativos.</p>
+    <div class="q-opcoes">
+      <div class="q-opcao" onclick="responder(7,'A',this)"><span class="letra">A</span>O grupo ocupacional administrativo é constituído por três carreiras distintas, sendo a Carreira Técnica composta exclusivamente pelo cargo de Agente Técnico e a Carreira Operacional reservada aos Agentes de Apoio.</div>
+      <div class="q-opcao" onclick="responder(7,'B',this)"><span class="letra">B</span>Os cargos do Ministério Público do Estado do Espírito Santo estão agrupados no grupo ocupacional jurisdicional e administrativo, dividindo-se de forma estanque em Carreira de Apoio e Carreira Especializada.</div>
+      <div class="q-opcao" onclick="responder(7,'C',this)"><span class="letra">C</span>O grupo ocupacional administrativo é formado pela Carreira Operacional, que abriga o cargo de Agente de Apoio, e pela Carreira Técnica Operacional, que engloba os cargos de Agente Técnico e Agente Especializado.</div>
+      <div class="q-opcao" onclick="responder(7,'D',this)"><span class="letra">D</span>A Carreira Operacional do grupo administrativo abrange de forma conjunta os cargos de Agente Técnico e Agente de Apoio, enquanto a Carreira Especializada destina-se privativamente ao cargo de Agente Especializado.</div>
+      <div class="q-opcao" onclick="responder(7,'E',this)"><span class="letra">E</span>O cargo de Agente Especializado compõe de forma exclusiva e autônoma a Carreira Técnica, não integrando a Carreira Operacional, a qual é estruturada conjuntamente pelos Agentes de Apoio e Técnicos.</div>
+    </div>
+    <div class="q-gabarito" id="gab7">
+      <h5>📋 Gabarito Comentado — Alternativa C (Correta)</h5>
+      <div class="item-gab e"><div class="rotulo">❌ A — ERRADA</div>Não há três carreiras. São apenas duas. Não existe "Carreira Técnica" isolada — o nome correto é "Carreira Técnica Operacional".</div>
+      <div class="item-gab e"><div class="rotulo">❌ B — ERRADA</div>Não existe "grupo ocupacional jurisdicional" nesta lei. Os servidores formam o grupo estritamente ADMINISTRATIVO. E as carreiras não se chamam "Apoio" e "Especializada".</div>
+      <div class="item-gab c"><div class="rotulo">✅ C — CORRETA</div>Espelha exatamente os Arts. 4º e 5º: grupo administrativo → Carreira Operacional (Agente de Apoio) + Carreira Técnica Operacional (Agente Técnico e Agente Especializado).</div>
+      <div class="item-gab e"><div class="rotulo">❌ D — ERRADA</div>Agente Técnico pertence à Carreira TÉCNICA OPERACIONAL, não à Operacional. E não existe "Carreira Especializada" na lei.</div>
+      <div class="item-gab e"><div class="rotulo">❌ E — ERRADA</div>Agente Especializado não tem carreira própria autônoma. Ele divide espaço com o Agente Técnico na Carreira Técnica Operacional. E a Carreira Operacional é exclusiva do Agente de Apoio.</div>
+      <button class="q-reiniciar" onclick="reiniciar(7)">🔄 Tentar novamente</button>
+    </div>
+  </div>
+</div>
+
+<!-- Q08 -->
+<div class="q-card" id="q8">
+  <div class="q-header"><span class="q-num">Q08 — Estilo FGV</span><span class="q-tema">Art. 6º · Função, vedação de mudança e lotação</span></div>
+  <div class="q-body">
+    <p class="q-enunciado">Joana foi recém-aprovada no concurso do Ministério Público do Estado do Espírito Santo (MPES) e tomou posse no cargo de Agente de Apoio, na função Administrativa. Após concluir um curso técnico avançado na área de tecnologia, ela protocola um requerimento administrativo solicitando a sua mudança para a função de "Microinformática", argumentando que ambas as funções pertencem ao mesmo cargo (Agente de Apoio) e possuem a mesma exigência de escolaridade. Paralelamente, o sindicato da categoria impetra um mandado de segurança questionando a validade de uma recém-publicada Resolução do Procurador-Geral de Justiça que estabeleceu a localização ideal dos cargos na estrutura organizacional do órgão. Com base no texto do Art. 6º da Lei nº 7.233/2002, assinale a afirmativa correta.</p>
+    <div class="q-opcoes">
+      <div class="q-opcao" onclick="responder(8,'A',this)"><span class="letra">A</span>O pleito de Joana deve ser deferido, pois o provimento ocorre pelo cargo de forma ampla, sendo permitida a livre mudança de função específica da mesma natureza dentro do cargo de Agente de Apoio, exigindo-se apenas a comprovação da escolaridade de ensino superior estabelecida no Anexo II para a carreira Operacional.</div>
+      <div class="q-opcao" onclick="responder(8,'B',this)"><span class="letra">B</span>A localização dos cargos na estrutura organizacional e a sua lotação ideal devem ser fixadas exclusivamente por meio de Lei de iniciativa da Assembleia Legislativa, padecendo de vício de inconstitucionalidade a sua fixação por meio de Resolução do Procurador-Geral de Justiça.</div>
+      <div class="q-opcao" onclick="responder(8,'C',this)"><span class="letra">C</span>O provimento do cargo dá-se por função, sendo expressamente vedado ao servidor mudar de função no mesmo cargo. Dessa forma, o requerimento de Joana deverá ser indeferido, não podendo a servidora transpor da função Administrativa para a de Microinformática.</div>
+      <div class="q-opcao" onclick="responder(8,'D',this)"><span class="letra">D</span>A área de atuação vincula o servidor de forma estática e inamovível, sendo terminantemente proibido o seu rodízio, mesmo que haja premente necessidade do serviço, a fim de preservar a higidez das atribuições detalhadas no Manual de Descrição dos Cargos.</div>
+      <div class="q-opcao" onclick="responder(8,'E',this)"><span class="letra">E</span>O cargo de Agente Técnico, ao qual Joana pretende ascender internamente, pertence à Carreira Operacional, exige escolaridade de ensino médio e engloba funções como Direito e Assistente Social, admitindo a mudança irrestrita de função do servidor estável.</div>
+    </div>
+    <div class="q-gabarito" id="gab8">
+      <h5>📋 Gabarito Comentado — Alternativa C (Correta)</h5>
+      <div class="item-gab e"><div class="rotulo">❌ A — ERRADA</div>A mudança de função é VEDADA (Art. 6º, caput). E a Carreira Operacional (Agente de Apoio) exige ensino MÉDIO, não superior.</div>
+      <div class="item-gab e"><div class="rotulo">❌ B — ERRADA</div>A lei delegou ao PGJ a competência para definir a lotação por Resolução (§ 4º). Não há necessidade de lei da Assembleia Legislativa para esse ato de organização interna.</div>
+      <div class="item-gab c"><div class="rotulo">✅ C — CORRETA</div>Aplicação literal do caput do Art. 6º. O provimento é por função e a mudança de função é VEDADA — mesmo sendo funções do mesmo cargo e mesma natureza.</div>
+      <div class="item-gab e"><div class="rotulo">❌ D — ERRADA</div>O RODÍZIO dentro da área de atuação é PERMITIDO pelo § 2º, por necessidade do serviço. O servidor não é "inamovível" dentro da área.</div>
+      <div class="item-gab e"><div class="rotulo">❌ E — ERRADA</div>Agente Técnico pertence à Carreira TÉCNICA OPERACIONAL (não Operacional), exige ensino SUPERIOR (não médio). E mudança irrestrita de função é vedada.</div>
+      <button class="q-reiniciar" onclick="reiniciar(8)">🔄 Tentar novamente</button>
+    </div>
+  </div>
+</div>
+
+<!-- Q09 -->
+<div class="q-card" id="q9">
+  <div class="q-header"><span class="q-num">Q09 — Estilo FGV</span><span class="q-tema">Arts. 10–11-A · Jornada, hora extra e plantão</span></div>
+  <div class="q-body">
+    <p class="q-enunciado">Roberto, servidor efetivo ocupante do cargo de Agente de Apoio do Ministério Público do Estado do Espírito Santo (MPES), possui jornada de trabalho fixada no limite legal máximo para o grupo administrativo. Devido a um grave alagamento no arquivo do órgão (motivo de força maior), sua chefia exigiu que ele estendesse o seu expediente normal em 3 (três) horas na terça-feira. Na mesma semana, Helena, servidora efetiva ocupante do cargo de Agente Especializado/Função Médico do Trabalho no mesmo órgão, foi escalada para atuar no sábado, trabalho este previamente aprovado pelo Procurador-Geral de Justiça. À luz do regramento da jornada de trabalho e plantões previstos na Lei nº 7.233/2002, assinale a afirmativa correta.</p>
+    <div class="q-opcoes">
+      <div class="q-opcao" onclick="responder(9,'A',this)"><span class="letra">A</span>A jornada de trabalho ordinária de Roberto poderá ser estendida em até três horas de serviço extraordinário diante da força maior comprovada, sendo tais horas obrigatoriamente pagas em pecúnia, vedada a compensação por diminuição de jornada em dias subsequentes.</div>
+      <div class="q-opcao" onclick="responder(9,'B',this)"><span class="letra">B</span>A jornada semanal regular da Dra. Helena será de, no máximo, 40 (quarenta) horas, e o seu trabalho no sábado gerará uma gratificação correspondente a 1/30 (um trinta avos) do seu vencimento básico, não se admitindo a concessão de folga.</div>
+      <div class="q-opcao" onclick="responder(9,'C',this)"><span class="letra">C</span>A extensão da jornada ordinária de Roberto viola a legislação estadual, uma vez que o serviço extraordinário possui o limite improrrogável de até 2 (duas) horas; já o trabalho de final de semana da Dra. Helena caracteriza regime de plantão, que poderá ser compensado com folga ou remunerado com 1/30 (um trinta avos) de sua remuneração.</div>
+      <div class="q-opcao" onclick="responder(9,'D',this)"><span class="letra">D</span>A jornada normal de trabalho dos cargos integrantes do grupo ocupacional administrativo não admite regime de turnos em nenhuma hipótese, sendo o plantão de final de semana da Dra. Helena autorizado e fixado unicamente por sua chefia imediata, prescindindo de ato do Procurador-Geral de Justiça.</div>
+      <div class="q-opcao" onclick="responder(9,'E',this)"><span class="letra">E</span>Em situações excepcionais e de necessidade imediata, todas as horas que excederem à jornada normal de Roberto deverão ser remuneradas com adicional, ao passo que o plantão médico da Dra. Helena será compensado exclusivamente mediante folga, por expressa vedação de pagamento em pecúnia aos finais de semana.</div>
+    </div>
+    <div class="q-gabarito" id="gab9">
+      <h5>📋 Gabarito Comentado — Alternativa C (Correta)</h5>
+      <div class="item-gab e"><div class="rotulo">❌ A — ERRADA</div>Dois erros: (1) limite é 2h (não 3h); (2) horas extras podem ser compensadas com folga (banco de horas) — não são obrigatoriamente pagas em pecúnia.</div>
+      <div class="item-gab e"><div class="rotulo">❌ B — ERRADA</div>Médicos do MPES têm jornada de 20h (não 40h). A gratificação incide sobre a REMUNERAÇÃO (não vencimento básico). E folga é sim opção prevista em lei.</div>
+      <div class="item-gab c"><div class="rotulo">✅ C — CORRETA</div>Alinha perfeitamente: (1) 3h extrapola o limite de 2h — viola a lei; (2) trabalho no sábado = regime de plantão → 1/30 da remuneração ou folga.</div>
+      <div class="item-gab e"><div class="rotulo">❌ D — ERRADA</div>A lei admite regime de turnos (exceção expressa no Art. 10). E o plantão exige aprovação do PGJ — não basta a chefia imediata.</div>
+      <div class="item-gab e"><div class="rotulo">❌ E — ERRADA</div>Em situações excepcionais, horas extras podem ser compensadas com folga (não obrigatoriamente pagas). E o plantão médico pode ser pago em pecúnia (1/30 da remuneração) ou em folga.</div>
+      <button class="q-reiniciar" onclick="reiniciar(9)">🔄 Tentar novamente</button>
+    </div>
+  </div>
+</div>
+
+<!-- Q10 -->
+<div class="q-card" id="q10">
+  <div class="q-header"><span class="q-num">Q10 — Estilo FGV</span><span class="q-tema">Art. 9º · Código do cargo (6 dígitos alfanuméricos)</span></div>
+  <div class="q-body">
+    <p class="q-enunciado">Carlos, interessado em prestar o concurso público para o cargo de Agente de Apoio do Ministério Público do Estado do Espírito Santo (MPES), analisa o quadro de vagas e verifica que o cargo desejado possui o código de identificação genérico "MP.2.x.04". Curioso sobre a composição lógica e a estrutura desse código alfanumérico na vida funcional do servidor, ele consulta as disposições da Lei nº 7.233/2002. Com base na Seção IV (Do Código do Cargo) da referida lei, assinale a afirmativa correta.</p>
+    <div class="q-opcoes">
+      <div class="q-opcao" onclick="responder(10,'A',this)"><span class="letra">A</span>O primeiro e o segundo dígitos do código indicam o grupo ocupacional do servidor, sendo o terceiro dígito reservado exclusivamente para indicar a instituição Ministério Público por meio das letras M e P.</div>
+      <div class="q-opcao" onclick="responder(10,'B',this)"><span class="letra">B</span>O elemento padrão, representado nos dígitos finais do código, indica o vencimento básico do servidor conforme a letra em que ele está enquadrado na classe.</div>
+      <div class="q-opcao" onclick="responder(10,'C',this)"><span class="letra">C</span>O código próprio de identificação dos cargos é formado por seis dígitos alfanuméricos, sendo que, quando o código identifica apenas o cargo de forma genérica, o elemento correspondente ao nível é preenchido com a letra minúscula "x".</div>
+      <div class="q-opcao" onclick="responder(10,'D',this)"><span class="letra">D</span>O quinto e o sexto dígitos do código indicam, respectivamente, o nível e a classe, sendo terminantemente proibida a alteração desses dígitos ao longo de toda a carreira funcional do servidor.</div>
+      <div class="q-opcao" onclick="responder(10,'E',this)"><span class="letra">E</span>Quando o código identificar a situação funcional real em que o servidor já empossado está efetivamente enquadrado, o elemento padrão deverá ser substituído obrigatoriamente pela letra minúscula "x".</div>
+    </div>
+    <div class="q-gabarito" id="gab10">
+      <h5>📋 Gabarito Comentado — Alternativa C (Correta)</h5>
+      <div class="item-gab e"><div class="rotulo">❌ A — ERRADA</div>Invertido: 1º e 2º dígitos = M e P (Ministério Público). 3º dígito = grupo ocupacional. A alternativa troca as posições.</div>
+      <div class="item-gab e"><div class="rotulo">❌ B — ERRADA</div>O elemento que indica o vencimento básico do servidor (conforme letra de enquadramento na classe) é o NÍVEL (4º dígito), não o padrão.</div>
+      <div class="item-gab c"><div class="rotulo">✅ C — CORRETA</div>Transcrição exata do Art. 9º, caput e § 4º. Código genérico (cargo vago) = nível preenchido com "x". Servidor empossado = situação funcional real.</div>
+      <div class="item-gab e"><div class="rotulo">❌ D — ERRADA</div>5º e 6º dígitos indicam CLASSE e PADRÃO (não nível e classe). E esses dígitos mudam à medida que o servidor é promovido.</div>
+      <div class="item-gab e"><div class="rotulo">❌ E — ERRADA</div>O "x" é usado NO CÓDIGO GENÉRICO (cargo vago). Quando o servidor está empossado, o código reflete sua situação funcional REAL — sem "x".</div>
+      <button class="q-reiniciar" onclick="reiniciar(10)">🔄 Tentar novamente</button>
+    </div>
+  </div>
+</div>
+
+<!-- Q11 -->
+<div class="q-card" id="q11">
+  <div class="q-header"><span class="q-num">Q11 — Estilo FGV</span><span class="q-tema">Arts. 12–13 · Modalidades e periodicidade da promoção</span></div>
+  <div class="q-body">
+    <p class="q-enunciado">Mariana, servidora recém-estável ocupante do cargo de Agente de Apoio do Ministério Público do Estado do Espírito Santo (MPES), deseja traçar o seu planejamento de carreira a longo prazo. Ao consultar o setor de Recursos Humanos sobre como funcionam os trâmites legais para ascender no quadro do órgão, foi informada sobre as modalidades de progressão, a periodicidade do processo e o tempo de espera obrigatório entre uma participação e outra. Com base nas regras sobre as modalidades de promoção previstas na Lei nº 7.233/2002, assinale a afirmativa correta.</p>
+    <div class="q-opcoes">
+      <div class="q-opcao" onclick="responder(11,'A',this)"><span class="letra">A</span>O processo de promoção, seja na modalidade horizontal ou vertical, é realizado anualmente no mês de junho, gerando efeitos financeiros a contar de 1º de junho, sendo exigido do servidor o cumprimento de um interstício de dois anos para nova participação.</div>
+      <div class="q-opcao" onclick="responder(11,'B',this)"><span class="letra">B</span>A promoção vertical caracteriza-se pela mudança de nível na mesma classe do cargo, enquanto a promoção horizontal consiste na mudança para classe superior, ocorrendo ambas anualmente no mês de dezembro.</div>
+      <div class="q-opcao" onclick="responder(11,'C',this)"><span class="letra">C</span>O processo de promoção ocorre a cada dois anos, sempre no mês de janeiro, produzindo efeitos financeiros apenas a partir da publicação do ato em diário oficial, sendo vedada a fixação de uma data oficial com base no primeiro processo do servidor.</div>
+      <div class="q-opcao" onclick="responder(11,'D',this)"><span class="letra">D</span>A promoção funcional do servidor possui modalidade única denominada promoção horizontal, que se materializa pela mudança para classe superior do mesmo cargo, exigindo-se um interstício de três anos para novo enquadramento.</div>
+      <div class="q-opcao" onclick="responder(11,'E',this)"><span class="letra">E</span>O processo de promoção é realizado anualmente, no mês de junho, contudo, os seus efeitos financeiros operar-se-ão apenas a contar do primeiro dia útil do ano subsequente, respeitado o interstício de um ano para nova participação.</div>
+    </div>
+    <div class="q-gabarito" id="gab11">
+      <h5>📋 Gabarito Comentado — Alternativa A (Correta)</h5>
+      <div class="item-gab c"><div class="rotulo">✅ A — CORRETA</div>Sintetiza com exatidão os Arts. 12 e 13: processo anual em junho, efeitos em 1º/junho, interstício de 2 anos. Ambas as modalidades (horizontal e vertical) seguem essa mesma regra.</div>
+      <div class="item-gab e"><div class="rotulo">❌ B — ERRADA</div>Inversão dupla: vertical = CLASSE SUPERIOR; horizontal = MESMO NÍVEL (mesma classe). E o mês é JUNHO, não dezembro.</div>
+      <div class="item-gab e"><div class="rotulo">❌ C — ERRADA</div>O processo é ANUAL (não bienal). Mês = JUNHO (não janeiro). Efeitos = 1º/junho (não data de publicação). E o parágrafo único consagra que a data do 1º processo define o calendário subsequente.</div>
+      <div class="item-gab e"><div class="rotulo">❌ D — ERRADA</div>Existem DUAS modalidades (horizontal e vertical), não uma única. Mudança para classe superior = VERTICAL (não horizontal). Interstício = 2 anos (não 3).</div>
+      <div class="item-gab e"><div class="rotulo">❌ E — ERRADA</div>Efeitos financeiros = a partir de 1º/junho do MESMO ano (não do ano seguinte). E o interstício é de 2 anos (não 1 ano).</div>
+      <button class="q-reiniciar" onclick="reiniciar(11)">🔄 Tentar novamente</button>
+    </div>
+  </div>
+</div>
+
+<!-- Q12 -->
+<div class="q-card" id="q12">
+  <div class="q-header"><span class="q-num">Q12 — Estilo FGV</span><span class="q-tema">Arts. 14–15 · Comissão Especial — competência e subordinação</span></div>
+  <div class="q-body">
+    <p class="q-enunciado">Letícia, recém-nomeada e empossada no cargo de Agente de Apoio do Ministério Público do Estado do Espírito Santo (MPES), está prestes a iniciar o seu estágio probatório. Preocupada com os critérios de acompanhamento e com os órgãos internos responsáveis por julgar a sua aptidão para o serviço público, ela consulta a legislação estrutural do órgão para entender quem conduzirá os seus relatórios e avaliações. De acordo com as disposições da Lei nº 7.233/2002 sobre a Comissão Especial de Promoção e de Estágio Probatório, assinale a afirmativa correta.</p>
+    <div class="q-opcoes">
+      <div class="q-opcao" onclick="responder(12,'A',this)"><span class="letra">A</span>A Comissão Especial de Promoção e de Estágio Probatório tem a competência de desenvolver os processos de promoção, de avaliação de desempenho e de avaliação do estágio probatório, ficando subordinada diretamente à Diretoria-Geral.</div>
+      <div class="q-opcao" onclick="responder(12,'B',this)"><span class="letra">B</span>A Comissão Especial de Promoção e de Estágio Probatório possui a competência de desenvolver a avaliação do estágio probatório, estando hierarquicamente vinculada e subordinada de forma direta e exclusiva ao Procurador-Geral de Justiça.</div>
+      <div class="q-opcao" onclick="responder(12,'C',this)"><span class="letra">C</span>Fica criada a Comissão de Estágio Probatório, com competência exclusiva para o acompanhamento dos novos servidores, subordinando-se diretamente à Corregedoria-Geral do Ministério Público para fins de controle correcional.</div>
+      <div class="q-opcao" onclick="responder(12,'D',this)"><span class="letra">D</span>Os processos de promoção e de avaliação de estágio probatório são desenvolvidos por comissões autônomas e distintas, subordinadas à Diretoria de Recursos Humanos, sendo vedada pela legislação a unificação dessas competências em um único órgão.</div>
+      <div class="q-opcao" onclick="responder(12,'E',this)"><span class="letra">E</span>A Comissão Especial fica subordinada diretamente à Diretoria-Geral e detém competência restrita ao desenvolvimento dos processos de promoção na carreira, não abrangendo em suas atribuições legais a avaliação periódica de desempenho.</div>
+    </div>
+    <div class="q-gabarito" id="gab12">
+      <h5>📋 Gabarito Comentado — Alternativa A (Correta)</h5>
+      <div class="item-gab c"><div class="rotulo">✅ A — CORRETA</div>Leitura conjunta perfeita dos Arts. 14 e 15: três competências (promoção + avaliação de desempenho + estágio probatório) + subordinação à Diretoria-Geral.</div>
+      <div class="item-gab e"><div class="rotulo">❌ B — ERRADA</div>A subordinação é à Diretoria-Geral (não ao PGJ). E a competência não é apenas para estágio probatório — inclui promoção e avaliação de desempenho.</div>
+      <div class="item-gab e"><div class="rotulo">❌ C — ERRADA</div>Três erros: nome errado (não é só "Comissão de Estágio Probatório"); competência não é exclusiva para novatos; e não se subordina à Corregedoria (órgão disciplinar para membros).</div>
+      <div class="item-gab e"><div class="rotulo">❌ D — ERRADA</div>A lei capixaba criou UMA ÚNICA comissão para ambas as finalidades. Não há duas comissões distintas.</div>
+      <div class="item-gab e"><div class="rotulo">❌ E — ERRADA</div>A subordinação à Diretoria-Geral está correta, mas a competência não é restrita à promoção. Inclui também avaliação de desempenho periódica.</div>
+      <button class="q-reiniciar" onclick="reiniciar(12)">🔄 Tentar novamente</button>
+    </div>
+  </div>
+</div>
+
+<!-- Q13 -->
+<div class="q-card" id="q13">
+  <div class="q-header"><span class="q-num">Q13 — Estilo FGV</span><span class="q-tema">Arts. 16–17 · Composição, mandato e regulamento da Comissão</span></div>
+  <div class="q-body">
+    <p class="q-enunciado">Marcos, servidor efetivo e estável do Ministério Público do Estado do Espírito Santo (MPES), encontra-se lotado em uma Promotoria de Justiça no extremo interior do Estado. Interessado em participar mais ativamente das avaliações de seus pares, ele manifesta ao sindicato o desejo de se candidatar no processo eletivo para integrar a Comissão Especial de Promoção e de Estágio Probatório, na cota destinada aos representantes da categoria. Paralelamente, ele questiona o setor de Recursos Humanos sobre o tempo de duração do mandato, as regras de recondução e quem aprova o regulamento do colegiado. À luz das disposições contidas nos artigos 16 e 17 da Lei nº 7.233/2002, assinale a afirmativa correta.</p>
+    <div class="q-opcoes">
+      <div class="q-opcao" onclick="responder(13,'A',this)"><span class="letra">A</span>Marcos não preenche o requisito geográfico para a vaga almejada, e, quanto ao funcionamento do órgão, o mandato dos membros é de dois anos, permitida apenas uma recondução alternada (exceto para o Diretor-Geral ou seu indicado), sendo o regulamento próprio da comissão aprovado pelo Procurador-Geral de Justiça.</div>
+      <div class="q-opcao" onclick="responder(13,'B',this)"><span class="letra">B</span>Os três servidores efetivos estáveis indicados pela entidade representativa devem ser escolhidos mediante processo eletivo, sendo facultada a sua localização em quaisquer unidades organizacionais do Estado, o que garante a candidatura de Marcos e a representatividade do interior.</div>
+      <div class="q-opcao" onclick="responder(13,'C',this)"><span class="letra">C</span>O mandato dos membros da referida comissão é de quatro anos, devendo ocorrer, ao término deste prazo, a renovação integral de seus componentes, sendo terminantemente vedada a recondução, inclusive para o Diretor-Geral.</div>
+      <div class="q-opcao" onclick="responder(13,'D',this)"><span class="letra">D</span>A composição da Comissão Especial restringe-se exclusivamente a servidores efetivos estáveis eleitos e a representantes do Centro de Estudos e Aperfeiçoamento Funcional (CEAF), não possuindo o Diretor-Geral assento legal no referido colegiado.</div>
+      <div class="q-opcao" onclick="responder(13,'E',this)"><span class="letra">E</span>O regulamento próprio da Comissão Especial de Promoção e de Estágio Probatório deve ser aprovado exclusivamente pelo Diretor-Geral, autoridade esta que atua como membro nato e exerce mandato vitalício sem a incidência da regra de renovação de cinquenta por cento dos membros.</div>
+    </div>
+    <div class="q-gabarito" id="gab13">
+      <h5>📋 Gabarito Comentado — Alternativa A (Correta)</h5>
+      <div class="item-gab c"><div class="rotulo">✅ A — CORRETA</div>Análise precisa: Marcos está no interior → não preenche o requisito geográfico (Grande Vitória). Mandato = 2 anos. Recondução = 1 vez alternada (exceto DG). Regulamento = PGJ.</div>
+      <div class="item-gab e"><div class="rotulo">❌ B — ERRADA</div>Os servidores eleitos DEVEM estar localizados na Região Metropolitana da Grande Vitória (Art. 16, II). Marcos, lotado no interior, não pode se candidatar.</div>
+      <div class="item-gab e"><div class="rotulo">❌ C — ERRADA</div>Mandato = 2 anos (não 4). Renovação = 50% (não 100%). Recondução é permitida (1 vez alternada). E o DG é membro nato — exceção expressa.</div>
+      <div class="item-gab e"><div class="rotulo">❌ D — ERRADA</div>A composição inclui também o Diretor-Geral (membro nato) e representantes da administração de pessoal (RH), além dos eleitos e do CEAF.</div>
+      <div class="item-gab e"><div class="rotulo">❌ E — ERRADA</div>Regulamento aprovado pelo PGJ (não pelo DG). O DG é membro nato, mas não exerce mandato vitalício — ele ou seu indicado pode ser substituído quando conveniente.</div>
+      <button class="q-reiniciar" onclick="reiniciar(13)">🔄 Tentar novamente</button>
+    </div>
+  </div>
+</div>
+
+<!-- Q14 -->
+<div class="q-card" id="q14">
+  <div class="q-header"><span class="q-num">Q14 — Inédita (Estilo FGV)</span><span class="q-tema">Arts. 19–22 · Promoção horizontal — critérios específicos</span></div>
+  <div class="q-body">
+    <p class="q-enunciado">Fernando, servidor efetivo ocupante do cargo de Agente de Apoio do Ministério Público do Estado do Espírito Santo (MPES), encontra-se atualmente posicionado no Nível "C" de sua classe. Almejando ascender em sua carreira e melhorar sua remuneração básica, ele consulta o setor de Recursos Humanos para compreender os requisitos e as características da movimentação funcional que lhe permitirá alcançar o Nível "D". Com base nas regras que regem a Promoção Horizontal (Arts. 19 a 22 da Lei nº 7.233/2002), assinale a afirmativa correta.</p>
+    <div class="q-opcoes">
+      <div class="q-opcao" onclick="responder(14,'A',this)"><span class="letra">A</span>A promoção horizontal de Fernando dependerá da existência de vagas ociosas no Nível "D", exigindo-se ainda o cumprimento de um período mínimo de três anos sem qualquer avanço prévio na carreira.</div>
+      <div class="q-opcao" onclick="responder(14,'B',this)"><span class="letra">B</span>A promoção horizontal pretendida ocorrerá com a mudança para o nível imediatamente superior na mesma classe e no mesmo cargo, sendo um processo que independe de vagas, desde que Fernando não tenha avançado na carreira por promoção há pelo menos dois anos e atinja o quantitativo mínimo de pontos na avaliação.</div>
+      <div class="q-opcao" onclick="responder(14,'C',this)"><span class="letra">C</span>O avanço horizontal na carreira caracteriza-se pela mudança de Fernando para uma classe superior dentro do mesmo cargo, o qual é estruturado legalmente em 25 (vinte e cinco) níveis representados obrigatoriamente por letras minúsculas.</div>
+      <div class="q-opcao" onclick="responder(14,'D',this)"><span class="letra">D</span>Os níveis de "A" a "Z" não possuem valores de vencimento diferenciados entre si, servindo a promoção horizontal apenas como um reconhecimento formal para o servidor que atinge o quantitativo mínimo de pontos em cada fator de avaliação.</div>
+      <div class="q-opcao" onclick="responder(14,'E',this)"><span class="letra">E</span>A legislação restringe a promoção horizontal à mudança para um novo cargo, estabelecendo 25 (vinte e cinco) níveis de progressão cuja efetivação independe de atingimento de pontuação mínima em avaliação, desde que haja disponibilidade orçamentária.</div>
+    </div>
+    <div class="q-gabarito" id="gab14">
+      <h5>📋 Gabarito Comentado — Alternativa B (Correta)</h5>
+      <div class="item-gab e"><div class="rotulo">❌ A — ERRADA</div>A promoção horizontal INDEPENDE de vagas (Art. 21, I). E o interstício é de 2 anos (não 3 anos).</div>
+      <div class="item-gab c"><div class="rotulo">✅ B — CORRETA</div>Resume perfeitamente os Arts. 21 e 22: mudança para nível superior na MESMA classe e cargo + independe de vagas + interstício de 2 anos + pontuação mínima.</div>
+      <div class="item-gab e"><div class="rotulo">❌ C — ERRADA</div>Promoção horizontal NÃO muda de classe — muda apenas o NÍVEL (dentro da mesma classe). E as letras são MAIÚSCULAS (não minúsculas).</div>
+      <div class="item-gab e"><div class="rotulo">❌ D — ERRADA</div>Os níveis têm valores de vencimento DIFERENCIADOS (Art. 20). A promoção horizontal tem impacto financeiro real — não é mero reconhecimento formal.</div>
+      <div class="item-gab e"><div class="rotulo">❌ E — ERRADA</div>A promoção horizontal não muda o CARGO (permanece no mesmo). E a pontuação mínima é requisito obrigatório — não é dispensada por disponibilidade orçamentária.</div>
+      <button class="q-reiniciar" onclick="reiniciar(14)">🔄 Tentar novamente</button>
+    </div>
+  </div>
+</div>
+
+<!-- Q15 -->
+<div class="q-card" id="q15">
+  <div class="q-header"><span class="q-num">Q15 — Estilo FGV</span><span class="q-tema">Arts. 24–26 · Fatores de avaliação da promoção horizontal</span></div>
+  <div class="q-body">
+    <p class="q-enunciado">Joana, servidora ocupante do cargo efetivo de Agente de Apoio do Ministério Público do Estado do Espírito Santo (MPES), está analisando seu histórico funcional em preparação para o próximo processo de promoção horizontal. Durante o período aquisitivo que antecede o processo, ela observa que acumulou pontos excedentes no fator profissional, concluiu um curso de treinamento sem qualquer relação com o seu cargo ou área de atuação, e esteve afastada de suas funções por dois meses em virtude de licença para tratar de interesses particulares. Com base nas disposições da Lei nº 7.233/2002 acerca dos fatores de avaliação na promoção horizontal, assinale a afirmativa correta.</p>
+    <div class="q-opcoes">
+      <div class="q-opcao" onclick="responder(15,'A',this)"><span class="letra">A</span>O período em que Joana esteve afastada em licença para tratar de interesses particulares será validado e computado integralmente como tempo de serviço para o cálculo do fator antiguidade.</div>
+      <div class="q-opcao" onclick="responder(15,'B',this)"><span class="letra">B</span>Os pontos excedentes obtidos por Joana no fator profissional não serão perdidos, ficando garantida a sua acumulação automática para os processos de promoção subsequentes.</div>
+      <div class="q-opcao" onclick="responder(15,'C',this)"><span class="letra">C</span>O tempo de serviço prestado por Joana, para fins de pontuação no fator antiguidade, excluirá o período de afastamento correspondente à licença para tratar de interesses particulares.</div>
+      <div class="q-opcao" onclick="responder(15,'D',this)"><span class="letra">D</span>A avaliação do fator desempenho da servidora será efetuada de forma reservada pela unidade responsável pela administração de pessoal, sendo vedado o acompanhamento prévio por parte de Joana.</div>
+      <div class="q-opcao" onclick="responder(15,'E',this)"><span class="letra">E</span>Os pontos oriundos do treinamento concluído por Joana serão contabilizados no fator profissional, uma vez que a lei dispensa expressamente a necessidade de correlação da atividade com a área de atuação do servidor.</div>
+    </div>
+    <div class="q-gabarito" id="gab15">
+      <h5>📋 Gabarito Comentado — Alternativa C (Correta)</h5>
+      <div class="item-gab e"><div class="rotulo">❌ A — ERRADA</div>Licença para tratar de interesses particulares é EXCLUÍDA da contagem de tempo de serviço para antiguidade (Art. 24, parágrafo único, II). Não há validação.</div>
+      <div class="item-gab e"><div class="rotulo">❌ B — ERRADA</div>Pontos excedentes no fator profissional são ANULADOS — não há acumulação (Art. 25, § 2º).</div>
+      <div class="item-gab c"><div class="rotulo">✅ C — CORRETA</div>Aplicação exata do Art. 24, parágrafo único, II. O período de afastamento por interesse particular é descontado da contagem do fator antiguidade.</div>
+      <div class="item-gab e"><div class="rotulo">❌ D — ERRADA</div>A avaliação de desempenho é feita pela CHEFIA IMEDIATA (não pelo RH) e ocorre com o ACOMPANHAMENTO E CONHECIMENTO do servidor (Art. 26, § 2º). Não é reservada/sigilosa.</div>
+      <div class="item-gab e"><div class="rotulo">❌ E — ERRADA</div>O treinamento sem relação com a área de atuação NÃO conta. O Art. 25, § 3º exige expressamente correlação com a área e o cargo do servidor.</div>
+      <button class="q-reiniciar" onclick="reiniciar(15)">🔄 Tentar novamente</button>
+    </div>
+  </div>
+</div>
+
+<!-- Q16 -->
+<div class="q-card" id="q16">
+  <div class="q-header"><span class="q-num">Q16 — Estilo FGV</span><span class="q-tema">Arts. 28–29 e Anexo IV · Promoção vertical</span></div>
+  <div class="q-body">
+    <p class="q-enunciado">Bruno, servidor efetivo ocupante do cargo de Agente de Apoio do Ministério Público do Estado do Espírito Santo (MPES), encontra-se atualmente posicionado no Nível "H", que corresponde ao último nível horizontal de sua respectiva classe (Classe IV). Ao consultar o setor de Recursos Humanos sobre o seu próximo salto na carreira, ele busca entender como se dará o seu ingresso na Classe V e se haverá necessidade de aguardar a abertura de uma vaga ociosa. Com base nas regras da Promoção Vertical (Arts. 28 e 29 da Lei nº 7.233/2002) e nas informações contidas no Anexo IV, assinale a afirmativa correta.</p>
+    <div class="q-opcoes">
+      <div class="q-opcao" onclick="responder(16,'A',this)"><span class="letra">A</span>A promoção vertical de Bruno para a Classe V dependerá obrigatoriamente da existência de vaga ociosa no quadro do órgão, exigindo-se ainda o atingimento prévio do Nível "Z" para que ocorra a transposição definitiva de classe.</div>
+      <div class="q-opcao" onclick="responder(16,'B',this)"><span class="letra">B</span>O enquadramento na classe imediatamente superior exige que o servidor conclua todos os 25 (vinte e cinco) níveis da tabela geral, de "A" a "Z", para só então ser promovido verticalmente da Classe IV para a Classe V.</div>
+      <div class="q-opcao" onclick="responder(16,'C',this)"><span class="letra">C</span>As classes hierárquicas da carreira de Agente de Apoio possuem valores de vencimentos idênticos entre si, consistindo a promoção vertical para a Classe V em uma mera alteração de nomenclatura funcional, sem a incidência de percentuais diferenciados.</div>
+      <div class="q-opcao" onclick="responder(16,'D',this)"><span class="letra">D</span>A transposição do servidor para a classe superior ocorrerá de forma automática, independentemente do seu desenvolvimento profissional, dispensando a necessidade de esgotamento dos níveis horizontais da classe em que se encontra.</div>
+      <div class="q-opcao" onclick="responder(16,'E',this)"><span class="letra">E</span>Ao completar os níveis horizontais e atingir o último nível de sua classe (Nível "H"), Bruno será transposto para o nível inicial da classe superior (Nível "I" da Classe V), caracterizando a promoção vertical, a qual independe da existência de vaga.</div>
+    </div>
+    <div class="q-gabarito" id="gab16">
+      <h5>📋 Gabarito Comentado — Alternativa E (Correta)</h5>
+      <div class="item-gab e"><div class="rotulo">❌ A — ERRADA</div>A promoção vertical INDEPENDE de vaga (Art. 29, in fine). E não precisa chegar ao nível "Z" — cada classe termina em uma letra específica (Classe IV termina em "H", conforme Anexo IV).</div>
+      <div class="item-gab e"><div class="rotulo">❌ B — ERRADA</div>O servidor não precisa percorrer todos os 25 níveis (A-Z). Cada classe tem seus níveis próprios. A Classe IV vai de A a H; ao esgotar o "H", sobe para a Classe V.</div>
+      <div class="item-gab e"><div class="rotulo">❌ C — ERRADA</div>As classes possuem PERCENTUAIS DIFERENCIADOS (Art. 28, § 1º). A promoção vertical tem impacto financeiro real e significativo.</div>
+      <div class="item-gab e"><div class="rotulo">❌ D — ERRADA</div>A promoção vertical não é automática. Exige desenvolvimento profissional e esgotamento dos níveis horizontais da classe atual (Art. 28, § 2º).</div>
+      <div class="item-gab c"><div class="rotulo">✅ E — CORRETA</div>Reflete precisamente os Arts. 28-29 e o Anexo IV: Bruno (Classe IV, Nível H → último) é transposto para o Nível I da Classe V, independente de vaga.</div>
+      <button class="q-reiniciar" onclick="reiniciar(16)">🔄 Tentar novamente</button>
+    </div>
+  </div>
+</div>
+
+<!-- Q17 -->
+<div class="q-card" id="q17">
+  <div class="q-header"><span class="q-num">Q17 — Estilo FGV</span><span class="q-tema">Art. 53 · Programa de Aperfeiçoamento Profissional (CEAF)</span></div>
+  <div class="q-body">
+    <p class="q-enunciado">Lucas, recém-empossado no cargo de Agente de Apoio do Ministério Público do Estado do Espírito Santo (MPES), possui apenas o nível médio de escolaridade exigido para a posse. Desejando aprimorar suas habilidades para melhor desempenhar suas funções e avançar em sua carreira, ele busca informações no setor de recursos humanos sobre a existência de cursos oficiais ofertados pelo órgão e quem os organiza. Com base nas disposições do Art. 53 da Lei nº 7.233/2002 acerca do Programa de Aperfeiçoamento Profissional, assinale a afirmativa correta.</p>
+    <div class="q-opcoes">
+      <div class="q-opcao" onclick="responder(17,'A',this)"><span class="letra">A</span>O Programa de Aperfeiçoamento Profissional possui caráter transitório e eventual, sendo destinado exclusivamente aos ocupantes de cargos da Carreira Técnica Operacional que exijam grau de escolaridade de nível superior.</div>
+      <div class="q-opcao" onclick="responder(17,'B',this)"><span class="letra">B</span>A responsabilidade pela gestão e execução do programa recai sobre a Corregedoria-Geral do Ministério Público, que deve prever em regulamentação a expressa vedação de afastamento de servidores para estudos no estrangeiro.</div>
+      <div class="q-opcao" onclick="responder(17,'C',this)"><span class="letra">C</span>O referido Programa possui caráter permanente e contínuo, alcançando os servidores independentemente da natureza e do grau de escolaridade dos seus cargos, ficando sob a responsabilidade do Centro de Estudos e Aperfeiçoamento Funcional.</div>
+      <div class="q-opcao" onclick="responder(17,'D',this)"><span class="letra">D</span>A regulamentação do programa deve contemplar o sistema de avaliação das atividades de treinamento, sendo defeso (proibido) ao órgão prever normativas que estipulem remuneração extra para o servidor que assumir o encargo de instrutor.</div>
+      <div class="q-opcao" onclick="responder(17,'E',this)"><span class="letra">E</span>O programa de aperfeiçoamento abrange a capacitação dos servidores, contudo, a sua avaliação restringe-se à aferição teórica de notas durante as aulas, inexistindo previsão legal para que a chefia avalie a efetiva aplicação desses conhecimentos pelo servidor treinado em seu ambiente de trabalho.</div>
+    </div>
+    <div class="q-gabarito" id="gab17">
+      <h5>📋 Gabarito Comentado — Alternativa C (Correta)</h5>
+      <div class="item-gab e"><div class="rotulo">❌ A — ERRADA</div>O programa NÃO tem caráter transitório/eventual — é PERMANENTE E CONTÍNUO. E alcança TODOS os cargos, independente de escolaridade (não só os de nível superior).</div>
+      <div class="item-gab e"><div class="rotulo">❌ B — ERRADA</div>Responsabilidade é do CEAF (não da Corregedoria). E a lei AUTORIZA o afastamento para estudos no exterior (§ 2º, VII) — não proíbe.</div>
+      <div class="item-gab c"><div class="rotulo">✅ C — CORRETA</div>Transcrição exata do Art. 53, caput e § 1º. Caráter permanente e contínuo + todos os cargos + responsabilidade do CEAF.</div>
+      <div class="item-gab e"><div class="rotulo">❌ D — ERRADA</div>A lei não proíbe remunerar o instrutor — pelo contrário, exige que o regulamento preveja a REMUNERAÇÃO para encargo de instrutor (§ 2º, VI).</div>
+      <div class="item-gab e"><div class="rotulo">❌ E — ERRADA</div>O § 2º, IV exige expressamente um sistema de avaliação do servidor treinado NO AMBIENTE DE TRABALHO. Não se limita à aferição teórica.</div>
+      <button class="q-reiniciar" onclick="reiniciar(17)">🔄 Tentar novamente</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- container -->
+</section><!-- fim exercícios -->
+
+<!-- ========= REVISÃO FINAL ========= -->
+<section id="revisao">
+<div class="container">
+<div class="sec-title"><span class="badge">Revisão Final</span><h2>Resumo Estratégico + Flashcards — Lei nº 7.233/2002</h2></div>
+
+<div class="rev-grid">
+  <div class="rev-card">
+    <h4>📌 Diretrizes (Art. 1º)</h4>
+    <ul>
+      <li>Qualidade e produtividade</li>
+      <li>Valorização do servidor</li>
+      <li>Qualificação profissional</li>
+      <li><strong>Crescimento por mérito próprio</strong></li>
+      <li><strong>Quantitativo restrito</strong></li>
+      <li>Isonomia de vencimentos</li>
+      <li>Vencimentos compatíveis com a função</li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4>🏗 Estrutura (Arts. 4º–5º)</h4>
+    <ul>
+      <li>Grupo: <strong>Administrativo</strong></li>
+      <li>Carreira Operacional → Agente de Apoio</li>
+      <li>Carreira Técnica Operacional → Agente Técnico + Agente Especializado</li>
+      <li>Cargo dividido em funções</li>
+      <li>Mudança de função: <strong>VEDADA</strong></li>
+      <li>Rodízio dentro da área: <strong>PERMITIDO</strong></li>
+      <li>Lotação: Resolução do <strong>PGJ</strong></li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4>⏱ Jornada (Arts. 10–11-A)</h4>
+    <ul>
+      <li>Administrativo: <strong>40h semanais</strong></li>
+      <li>Médicos: <strong>20h semanais</strong></li>
+      <li>Hora extra: <strong>até 2h</strong> + PGJ</li>
+      <li>Hora extra: pode compensar com folga</li>
+      <li>Plantão: fim de semana/feriado</li>
+      <li>Plantão: <strong>1/30 da remuneração</strong> ou folga</li>
+      <li>Plantão: aprovação do <strong>PGJ</strong></li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4>📈 Promoção (Arts. 12–22)</h4>
+    <ul>
+      <li>Horizontal: mesmo nível, mesma classe</li>
+      <li>Vertical: classe superior</li>
+      <li>Processo: <strong>anual em junho</strong></li>
+      <li>Efeitos: <strong>1º de junho</strong></li>
+      <li>Interstício: <strong>2 anos</strong></li>
+      <li>Horizontal independe de <strong>vagas</strong></li>
+      <li>25 níveis: letras <strong>MAIÚSCULAS</strong> A-Z</li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4>👥 Comissão (Arts. 14–17)</h4>
+    <ul>
+      <li>Competências: promoção + desempenho + estágio</li>
+      <li>Subordinada: <strong>Diretoria-Geral</strong></li>
+      <li>Eleitos sindicato: <strong>Grande Vitória</strong></li>
+      <li>Mandato: <strong>2 anos</strong></li>
+      <li>Renovação: <strong>50%</strong></li>
+      <li>Recondução: <strong>1 vez alternada</strong></li>
+      <li>Regulamento: <strong>PGJ</strong></li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4>📊 Fatores de Avaliação (Arts. 23–27)</h4>
+    <ul>
+      <li>Fator Antiguidade: exclui licença particular</li>
+      <li>Fator Profissional: pontos excedentes = anulados</li>
+      <li>Treinamento: deve ter relação com a área</li>
+      <li>Fator Desempenho: chefia imediata avalia</li>
+      <li>Servidor: acompanha sua avaliação</li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4>⬆ Promoção Vertical (Arts. 28–29)</h4>
+    <ul>
+      <li>Esgota os níveis da classe atual</li>
+      <li>Transpõe para nível inicial da classe superior</li>
+      <li>Ex: Classe IV (H) → Classe V (I)</li>
+      <li>Independe de <strong>vaga</strong></li>
+      <li>Classes com percentuais diferenciados</li>
+    </ul>
+  </div>
+  <div class="rev-card">
+    <h4>📚 CEAF (Art. 53)</h4>
+    <ul>
+      <li>Programa: <strong>permanente e contínuo</strong></li>
+      <li>Alcança <strong>todos os cargos</strong></li>
+      <li>Responsável: <strong>CEAF</strong></li>
+      <li>Remuneração para instrutor: prevista</li>
+      <li>Avaliação no ambiente de trabalho: exigida</li>
+      <li>Afastamento para estudos no exterior: permitido</li>
+    </ul>
+  </div>
+</div>
+
+<hr>
+<h3 style="color:var(--dourado);margin-bottom:1rem;font-size:1rem">⚡ Flashcards de Fixação — Clique para revelar</h3>
+<div class="flash-grid">
+  <div class="flash" onclick="this.classList.toggle('aberto')">
+    <div class="front">Qual o regime jurídico dos servidores do MPES? <span class="ico">▼</span></div>
+    <div class="back">Regime estatutário, regidos pela Lei Complementar Estadual nº 46/1994.</div>
+  </div>
+  <div class="flash" onclick="this.classList.toggle('aberto')">
+    <div class="front">Classe é representada por quê? E nível? <span class="ico">▼</span></div>
+    <div class="back">Classe = algarismo ROMANO (I, II, III). Nível = LETRA maiúscula (A, B, C, ... até Z — 25 ao total).</div>
+  </div>
+  <div class="flash" onclick="this.classList.toggle('aberto')">
+    <div class="front">Promoção horizontal vs. vertical — diferença? <span class="ico">▼</span></div>
+    <div class="back">Horizontal = muda nível (letra), mesma classe. Vertical = muda classe (romano), esgotando os níveis da classe atual.</div>
+  </div>
+  <div class="flash" onclick="this.classList.toggle('aberto')">
+    <div class="front">Quando ocorre o processo de promoção? Efeitos? Interstício? <span class="ico">▼</span></div>
+    <div class="back">Anualmente em JUNHO. Efeitos financeiros: 1º de junho. Interstício: 2 anos para nova participação.</div>
+  </div>
+  <div class="flash" onclick="this.classList.toggle('aberto')">
+    <div class="front">Promoção horizontal depende de vaga? <span class="ico">▼</span></div>
+    <div class="back">NÃO. Independe de vagas (Art. 21, I).</div>
+  </div>
+  <div class="flash" onclick="this.classList.toggle('aberto')">
+    <div class="front">Qual a jornada dos médicos do MPES? <span class="ico">▼</span></div>
+    <div class="back">20 horas semanais (Agente Especializado/Função Médico, Médico Psiquiatra e Médico do Trabalho).</div>
+  </div>
+  <div class="flash" onclick="this.classList.toggle('aberto')">
+    <div class="front">Qual o limite de horas extras? Quem autoriza? <span class="ico">▼</span></div>
+    <div class="back">Máximo de 2 horas. Autorização prévia do Procurador-Geral de Justiça (PGJ).</div>
+  </div>
+  <div class="flash" onclick="this.classList.toggle('aberto')">
+    <div class="front">Gratificação de plantão = 1/30 de quê? <span class="ico">▼</span></div>
+    <div class="back">1/30 da REMUNERAÇÃO (não do vencimento básico). Pode ser substituída por folga.</div>
+  </div>
+  <div class="flash" onclick="this.classList.toggle('aberto')">
+    <div class="front">O que significa o "x" no código do cargo? <span class="ico">▼</span></div>
+    <div class="back">Indica que o código é genérico (cargo vago, sem servidor empossado). Servidor empossado = código reflete situação real.</div>
+  </div>
+  <div class="flash" onclick="this.classList.toggle('aberto')">
+    <div class="front">A Comissão Especial é subordinada a quem? <span class="ico">▼</span></div>
+    <div class="back">À Diretoria-Geral (não ao PGJ, não à Corregedoria).</div>
+  </div>
+  <div class="flash" onclick="this.classList.toggle('aberto')">
+    <div class="front">Quem aprova o regulamento da Comissão Especial? <span class="ico">▼</span></div>
+    <div class="back">O Procurador-Geral de Justiça (PGJ) — não o Diretor-Geral.</div>
+  </div>
+  <div class="flash" onclick="this.classList.toggle('aberto')">
+    <div class="front">Servidores eleitos para a Comissão — onde devem estar lotados? <span class="ico">▼</span></div>
+    <div class="back">Obrigatoriamente na Região Metropolitana da Grande Vitória (não pode ser do interior).</div>
+  </div>
+  <div class="flash" onclick="this.classList.toggle('aberto')">
+    <div class="front">Licença para tratar de interesses particulares conta na antiguidade? <span class="ico">▼</span></div>
+    <div class="back">NÃO. É expressamente excluída da contagem do fator antiguidade (Art. 24, parágrafo único, II).</div>
+  </div>
+  <div class="flash" onclick="this.classList.toggle('aberto')">
+    <div class="front">Pontos excedentes no fator profissional — o que acontece? <span class="ico">▼</span></div>
+    <div class="back">São ANULADOS. Proibida acumulação para processos subsequentes (Art. 25, § 2º).</div>
+  </div>
+  <div class="flash" onclick="this.classList.toggle('aberto')">
+    <div class="front">Quem é responsável pelo Programa de Aperfeiçoamento Profissional? <span class="ico">▼</span></div>
+    <div class="back">O CEAF — Centro de Estudos e Aperfeiçoamento Funcional.</div>
+  </div>
+  <div class="flash" onclick="this.classList.toggle('aberto')">
+    <div class="front">O Programa do CEAF alcança quais cargos? <span class="ico">▼</span></div>
+    <div class="back">TODOS os cargos, independente da natureza e do grau de escolaridade.</div>
+  </div>
+</div>
+</div>
+</section>
+
+<script>
+// ===== NAVEGAÇÃO =====
+function ir(sec){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('ativa'));
+  document.querySelectorAll('nav a').forEach(a=>a.classList.remove('ativo'));
+  document.getElementById(sec).classList.add('ativa');
+  var navEl = document.getElementById('nav-'+sec);
+  if(navEl) navEl.classList.add('ativo');
+  window.scrollTo(0,0);
+}
+
+// ===== MÓDULOS TEORIA =====
+function modulo(id, btn){
+  document.querySelectorAll('.mod-content').forEach(m=>m.classList.remove('ativo'));
+  document.querySelectorAll('.mod-tab').forEach(t=>t.classList.remove('ativo'));
+  document.getElementById(id).classList.add('ativo');
+  btn.classList.add('ativo');
+}
+
+// ===== QUESTÕES =====
+var GABARITO = {1:'A',2:'B',3:'D',4:'D',5:'B',6:'C',7:'C',8:'C',9:'C',10:'C',11:'A',12:'A',13:'A',14:'B',15:'C',16:'E',17:'C'};
+var RESPONDIDAS = {};
+var ACERTOS = 0;
+var TOTAL = 17;
+
+function responder(qNum, letra, el){
+  if(RESPONDIDAS[qNum]) return;
+  RESPONDIDAS[qNum] = letra;
+  var card = document.getElementById('q'+qNum);
+  var opcoes = card.querySelectorAll('.q-opcao');
+  var certa = GABARITO[qNum];
+  opcoes.forEach(function(op){
+    op.classList.add('desabilitada');
+    op.onclick = null;
+  });
+  if(letra === certa){
+    el.classList.add('certa');
+    ACERTOS++;
+  } else {
+    el.classList.add('errada');
+    opcoes.forEach(function(op){
+      if(op.querySelector('.letra').textContent === certa) op.classList.add('certa');
+    });
+  }
+  document.getElementById('gab'+qNum).classList.add('visivel');
+  atualizarProgresso();
+}
+
+function reiniciar(qNum){
+  delete RESPONDIDAS[qNum];
+  var card = document.getElementById('q'+qNum);
+  var opcoes = card.querySelectorAll('.q-opcao');
+  opcoes.forEach(function(op, i){
+    op.classList.remove('certa','errada','desabilitada');
+    var letras = ['A','B','C','D','E'];
+    op.onclick = (function(n,l,elem){return function(){responder(n,l,elem);};})(qNum, letras[i], op);
+  });
+  document.getElementById('gab'+qNum).classList.remove('visivel');
+  // recontabilizar
+  ACERTOS = 0;
+  for(var k in RESPONDIDAS){
+    if(RESPONDIDAS[k] === GABARITO[k]) ACERTOS++;
+  }
+  atualizarProgresso();
+}
+
+function atualizarProgresso(){
+  var resp = Object.keys(RESPONDIDAS).length;
+  var pct = Math.round((resp/TOTAL)*100);
+  document.getElementById('progressFill').style.width = pct+'%';
+  document.getElementById('progressTxt').textContent = resp+' de '+TOTAL+' respondidas';
+  if(resp > 0){
+    document.getElementById('scorePainel').style.display = 'block';
+    document.getElementById('scoreNum').textContent = ACERTOS+'/'+TOTAL;
+  }
+}
+</script>
+</body>
+</html>
